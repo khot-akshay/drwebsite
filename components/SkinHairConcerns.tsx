@@ -42,9 +42,7 @@ export default function SkinHairConcerns() {
       <div className="mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-12">
         {/* Section Header */}
         <div className="mb-12 text-center sm:mb-16 lg:mb-20">
-          <p className="text-[11px] font-semibold uppercase tracking-[0.3em] text-primary">
-            Personalised Dermatology Care
-          </p>
+         
           <h2 className="mt-4 font-display text-h2 text-secondary">
             What's bothering you?
           </h2>

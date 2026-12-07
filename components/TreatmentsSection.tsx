@@ -1,290 +1,259 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight } from "lucide-react";
+import { ArrowRight, Droplets, Scissors, Sparkles, ShieldCheck, Sun } from "lucide-react";
 
-const WHATSAPP_URL =
-  "https://wa.me/919420178685?text=Hello%2C%20I%20would%20like%20to%20book%20a%20consultation%20at%20The%20Skin%20Hair%20Clinic%20with%20Dr.%20Anuja%20Vaidya-Lathi.";
-
-const featuredTreatment = {
-  number: "01",
-  category: "SKIN CARE",
-  title: "Skin Treatments",
-  description:
-    "Personalised care for common skin concerns, including acne, pigmentation, uneven skin tone and skin texture.",
-  treatments: [
-    "Acne Treatment",
-    "Chemical Peels",
-    "Pigmentation Treatment",
-    "Microdermabrasion",
-  ],
-  image: "/images/treatments/skin-treatments.webp",
-};
-
-const treatmentCategories = [
-  {
-    number: "02",
-    category: "LASER TREATMENTS",
-    title: "Laser Treatments",
-    description:
-      "Explore laser-based procedures for unwanted hair and skin tanning.",
-    treatments: ["Laser Hair Reduction", "Laser Detanning"],
-    image: "/images/treatments/laser-treatments.webp",
-  },
-  {
-    number: "03",
-    category: "HAIR TREATMENTS",
-    title: "Hair Treatments",
-    description:
-      "Dermatological care for hair fall, thinning and scalp-related concerns.",
-    treatments: ["PRP", "Mesotherapy", "Hair Fall Treatment"],
-    image: "/images/treatments/hair-treatments.webp",
-  },
-  {
-    number: "04",
-    category: "AESTHETIC TREATMENTS",
-    title: "Aesthetic Treatments",
-    description:
-      "Aesthetic procedures focused on skin appearance and rejuvenation.",
-    treatments: ["Botox", "Medi Facials", "Microneedling"],
-    image: "/images/treatments/aesthetic-treatments.webp",
-  },
-  {
-    number: "05",
-    category: "SKIN REJUVENATION",
-    title: "Skin Rejuvenation",
-    description:
-      "Procedures focused on skin texture, appearance and rejuvenation.",
-    treatments: ["Anti-ageing Treatments", "Scar Revision", "Skin Rejuvenation"],
-    image: "/images/treatments/skin-rejuvenation.webp",
-  },
+const categories = [
+  { id: "skin", label: "Skin Treatments", icon: Droplets },
+  { id: "hair", label: "Hair Treatments", icon: Scissors },
+  { id: "aesthetic", label: "Aesthetic Procedures", icon: Sparkles },
+  { id: "advanced", label: "Advanced Dermatology", icon: ShieldCheck },
 ];
 
-function TreatmentCard({ category, image }: { category: any; image: string }) {
-  return (
-    <Link
-      href={`#${category.id || category.title.toLowerCase().replace(/\s+/g, "-")}`}
-      className="group flex flex-col overflow-hidden rounded-2xl border border-border bg-surface shadow-sm transition-all duration-300 hover:shadow-md hover:border-primary-300"
-    >
-      {/* Image */}
-      <div className="relative aspect-[4/3] overflow-hidden bg-primary-light">
-        {/* Placeholder for actual image */}
-        <div className="absolute inset-0 flex items-center justify-center text-primary-300">
-          <span className="text-sm font-medium uppercase tracking-wider">
-            {category.title}
-          </span>
-        </div>
-        {/* Uncomment when actual images are available */}
-        {/* <Image
-          src={image}
-          alt={category.title}
-          fill
-          sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
-          className="object-cover transition-transform duration-500 group-hover:scale-105"
-        /> */}
-      </div>
-
-      {/* Content */}
-      <div className="flex flex-1 flex-col p-6">
-        {/* Category number and label */}
-        <div className="mb-3 flex items-baseline gap-2">
-          <span className="text-xs font-semibold text-accent">
-            {category.number}
-          </span>
-          <span className="text-[10px] font-medium uppercase tracking-wider text-foreground-muted">
-            / {category.category}
-          </span>
-        </div>
-
-        {/* Title */}
-        <h3 className="font-display text-lg font-medium text-secondary sm:text-xl">
-          {category.title}
-        </h3>
-
-        {/* Description */}
-        <p className="mt-3 text-sm leading-relaxed text-foreground-muted">
-          {category.description}
-        </p>
-
-        {/* Treatments list */}
-        <ul className="mt-4 space-y-1.5">
-          {category.treatments.map((treatment: string) => (
-            <li
-              key={treatment}
-              className="flex items-center gap-2 text-sm text-foreground-muted"
-            >
-              <span
-                className="h-1 w-1 rounded-full bg-accent"
-                aria-hidden="true"
-              />
-              {treatment}
-            </li>
-          ))}
-        </ul>
-
-        {/* Explore link */}
-        <div className="mt-5 flex items-center gap-2 text-sm font-medium text-primary transition-all duration-300 group-hover:gap-3">
-          Explore Treatments
-          <ArrowRight className="h-4 w-4 text-accent" aria-hidden="true" />
-        </div>
-      </div>
-    </Link>
-  );
-}
+const treatmentsByCategory = {
+  skin: [
+    {
+      icon: Droplets,
+      title: "Chemical Peeling",
+      description: "Exfoliation treatment for improved skin texture and tone.",
+    },
+    {
+      icon: ShieldCheck,
+      title: "Acne Treatments",
+      description: "Effective solutions for acne and active breakouts.",
+    },
+    // {
+    //   icon: Sparkles,
+    //   title: "Skin Rejuvenation",
+    //   description: "Treatments for refreshed, radiant-looking skin.",
+    // },
+    {
+      icon: Sun,
+      title: "Microdermabrasion",
+      description: "Skin polishing treatment for smoother, clearer skin.",
+    },
+    {
+      icon: Droplets,
+      title: "Laser Detanning",
+      description: "Laser-based treatment for skin tanning concerns.",
+    },
+  ],
+  hair: [
+    {
+      icon: Scissors,
+      title: "Hair Fall Treatment",
+      description: "Dermatological care for hair loss and thinning.",
+    },
+    {
+      icon: ShieldCheck,
+      title: "Baldness Treatment",
+      description: "Advanced treatments for hair loss and baldness.",
+    },
+    {
+      icon: Droplets,
+      title: "PRP",
+      description: "Platelet-Rich Plasma therapy for hair restoration.",
+    },
+    {
+      icon: Sparkles,
+      title: "Mesotherapy",
+      description: "Nutrient-rich treatment for hair growth and health.",
+    },
+  ],
+  aesthetic: [
+    {
+      icon: ShieldCheck,
+      title: "Botox",
+      description: "Anti-wrinkle injections for smoother skin appearance.",
+    },
+    {
+      icon: Sparkles,
+      title: "Medi Facials",
+      description: "Clinical facials for skin health and radiance.",
+    },
+    {
+      icon: Sun,
+      title: "Laser Hair Reduction",
+      description: "Long-term hair reduction using advanced laser technology.",
+    },
+    {
+      icon: Droplets,
+      title: "Microneedling",
+      description: "Collagen induction therapy for skin rejuvenation.",
+    },
+  ],
+  advanced: [
+    {
+      icon: ShieldCheck,
+      title: "Scar Revision",
+      description: "Treatments to improve the appearance of scars.",
+    },
+    {
+      icon: Sun,
+      title: "Skin Biopsy",
+      description: "Diagnostic procedure for skin condition evaluation.",
+    },
+    {
+      icon: Scissors,
+      title: "Minor Skin Procedures",
+      description: "Minor surgical procedures for skin concerns.",
+    },
+    {
+      icon: Droplets,
+      title: "Pediatric Dermatology",
+      description: "Specialized dermatological care for children.",
+    },
+  ],
+};
 
 export default function TreatmentsSection() {
-  const [isVisible, setIsVisible] = useState(false);
-  const sectionRef = useRef<HTMLElement>(null);
-
-  useEffect(() => {
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        if (entry.isIntersecting) {
-          setIsVisible(true);
-        }
-      },
-      { threshold: 0.1 }
-    );
-
-    if (sectionRef.current) {
-      observer.observe(sectionRef.current);
-    }
-
-    return () => observer.disconnect();
-  }, []);
+  const [activeCategory, setActiveCategory] = useState("skin");
 
   return (
     <section
       id="treatments"
-      ref={sectionRef}
-      className={`bg-background py-16 sm:py-20 lg:py-24 transition-opacity duration-700 ${
-        isVisible ? "opacity-100" : "opacity-0"
-      }`}
+      className="bg-[#DCE5D7] py-16 sm:py-20 lg:py-24 relative overflow-hidden"
     >
-      <div className="mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-12">
+      {/* Botanical decorations */}
+      <div className="absolute top-0 left-0 w-32 h-32 sm:w-48 sm:h-48 opacity-20">
+        <svg viewBox="0 0 100 100" fill="none" className="text-[#4D5A35]">
+          <path
+            d="M50 100 C48 60 52 20 50 10"
+            stroke="currentColor"
+            strokeWidth="1.5"
+            strokeLinecap="round"
+          />
+          <path
+            d="M50 80 C30 75 15 58 12 35 C35 42 48 60 50 80Z"
+            fill="currentColor"
+            opacity="0.4"
+          />
+          <path
+            d="M50 80 C70 75 85 58 88 35 C65 42 52 60 50 80Z"
+            fill="currentColor"
+            opacity="0.4"
+          />
+        </svg>
+      </div>
+      <div className="absolute bottom-0 right-0 w-32 h-32 sm:w-48 sm:h-48 opacity-20 rotate-180">
+        <svg viewBox="0 0 100 100" fill="none" className="text-[#4D5A35]">
+          <path
+            d="M50 100 C48 60 52 20 50 10"
+            stroke="currentColor"
+            strokeWidth="1.5"
+            strokeLinecap="round"
+          />
+          <path
+            d="M50 80 C30 75 15 58 12 35 C35 42 48 60 50 80Z"
+            fill="currentColor"
+            opacity="0.4"
+          />
+          <path
+            d="M50 80 C70 75 85 58 88 35 C65 42 52 60 50 80Z"
+            fill="currentColor"
+            opacity="0.4"
+          />
+        </svg>
+      </div>
+
+      <div className="mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-12 relative z-10">
         {/* Section Header */}
-        <div className="mb-12 text-center sm:mb-16 lg:mb-20">
-          <p className="text-[11px] font-semibold uppercase tracking-[0.3em] text-primary">
-            Personalised Skin & Hair Care
-          </p>
-          <h2 className="mt-4 font-display text-h2 text-secondary">
-            Treatments & Procedures
-          </h2>
-          <p className="mt-4 mx-auto max-w-2xl text-lead text-foreground-muted">
-            Thoughtful treatments and advanced dermatological care, tailored to
-            your individual skin and hair needs.
+        <div className="mb-10 text-center sm:mb-12 lg:mb-16">
+        
+          <h2 className="mt-4 font-display text-h2 text-[#252F1D]">
+Treatments & Procedures          </h2>
+          <p className="mt-4 mx-auto max-w-2xl text-lead text-[#727263]">
+            Discover personalised treatments designed to restore, rejuvenate and enhance your skin and hair.
           </p>
         </div>
 
-        {/* Featured Treatment - Skin Treatments */}
-        <div className="mb-12 sm:mb-16 lg:mb-20">
-          <div className="flex flex-col gap-8 lg:flex-row lg:items-center">
-            {/* Image */}
-            <div className="lg:w-1/2">
-              <div className="relative aspect-[4/3] overflow-hidden rounded-2xl border border-border bg-primary-light lg:aspect-[16/10]">
-                {/* Placeholder */}
-                <div className="absolute inset-0 flex items-center justify-center text-primary-300">
-                  <span className="text-sm font-medium uppercase tracking-wider">
-                    Skin Treatments
-                  </span>
-                </div>
-                {/* Uncomment when actual image is available */}
-                {/* <Image
-                  src={featuredTreatment.image}
-                  alt={featuredTreatment.title}
-                  fill
-                  sizes="(max-width: 1024px) 100vw, 50vw"
-                  className="object-cover transition-transform duration-500 hover:scale-105"
-                /> */}
+        {/* Category Buttons */}
+        <div className="mb-12 flex flex-wrap justify-center gap-3 sm:gap-4">
+          {categories.map((category) => (
+            <button
+              key={category.id}
+              type="button"
+              onClick={() => setActiveCategory(category.id)}
+              className={`flex items-center gap-2 rounded-full px-6 py-3 text-sm font-medium transition-all duration-300 ${
+                activeCategory === category.id
+                  ? "bg-[#4D5A35] text-white shadow-md"
+                  : "bg-[#FFFDF8] text-[#252F1D] border border-[#DCE5D7]/50 hover:border-[#4D5A35]/50"
+              }`}
+            >
+              <category.icon className="h-4 w-4" aria-hidden="true" />
+              {category.label}
+            </button>
+          ))}
+        </div>
+
+        {/* Main Content: Image + Treatment List */}
+        <div className="flex flex-col gap-8 lg:flex-row lg:items-center lg:gap-12">
+          {/* Left: Image with Overlay */}
+          <div className="lg:w-1/2">
+            <div className="relative aspect-[4/5] overflow-hidden rounded-2xl sm:aspect-[4/4] lg:aspect-[16/10]">
+              {/* Placeholder for actual image */}
+              <div className="absolute inset-0 flex items-center justify-center bg-[#DCE5D7]/20">
+                <span className="text-sm font-medium uppercase tracking-wider text-[#727263]/60">
+                  Woman with clear skin
+                </span>
+              </div>
+              {/* Uncomment when actual image is available */}
+              {/* <Image
+                src="/images/treatments/featured.webp"
+                alt="Woman with clear, radiant skin"
+                fill
+                sizes="(max-width: 1024px) 100vw, 50vw"
+                className="object-cover"
+              /> */}
+
+              {/* Text Overlay */}
+              <div className="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-[#252F1D]/90 to-transparent p-6 sm:p-8">
+                <p className="font-display text-lg sm:text-xl font-medium text-white">
+                  Healthy, clear and radiant skin
+                </p>
               </div>
             </div>
+          </div>
 
-            {/* Content */}
-            <div className="lg:w-1/2 lg:pl-12">
-              {/* Category number and label */}
-              <div className="mb-4 flex items-baseline gap-2">
-                <span className="text-xs font-semibold text-accent">
-                  {featuredTreatment.number}
-                </span>
-                <span className="text-[10px] font-medium uppercase tracking-wider text-foreground-muted">
-                  / {featuredTreatment.category}
-                </span>
-              </div>
-
-              {/* Title */}
-              <h3 className="font-display text-2xl font-medium text-secondary sm:text-3xl lg:text-4xl">
-                {featuredTreatment.title}
-              </h3>
-
-              {/* Description */}
-              <p className="mt-4 text-base leading-relaxed text-foreground-muted">
-                {featuredTreatment.description}
-              </p>
-
-              {/* Treatments list */}
-              <ul className="mt-6 grid gap-2 sm:grid-cols-2">
-                {featuredTreatment.treatments.map((treatment) => (
-                  <li
-                    key={treatment}
-                    className="flex items-center gap-2 text-sm text-foreground-muted"
+          {/* Right: Treatment List */}
+          <div className="lg:w-1/2">
+            <div className="space-y-4">
+              {treatmentsByCategory[activeCategory as keyof typeof treatmentsByCategory]?.map(
+                (treatment) => (
+                  <Link
+                    key={treatment.title}
+                    href={`#${treatment.title.toLowerCase().replace(/\s+/g, "-")}`}
+                    className="group flex items-start gap-4 rounded-xl border border-[#DCE5D7]/30 bg-[#FFFDF8] p-5 shadow-sm transition-all duration-300 hover:shadow-md hover:border-[#B69B68]/50"
                   >
-                    <span
-                      className="h-1 w-1 rounded-full bg-accent"
+                    {/* Icon */}
+                    <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-lg bg-[#DCE5D7]/20">
+                      <treatment.icon
+                        className="h-6 w-6 text-[#4D5A35]"
+                        aria-hidden="true"
+                      />
+                    </div>
+
+                    {/* Content */}
+                    <div className="flex-1">
+                      <h3 className="font-display text-base font-medium text-[#252F1D] sm:text-lg">
+                        {treatment.title}
+                      </h3>
+                      <p className="mt-1 text-sm text-[#727263]">
+                        {treatment.description}
+                      </p>
+                    </div>
+
+                    {/* Arrow */}
+                    <ArrowRight
+                      className="mt-1 h-5 w-5 text-[#B69B68] transition-transform duration-300 group-hover:translate-x-1"
                       aria-hidden="true"
                     />
-                    {treatment}
-                  </li>
-                ))}
-              </ul>
-
-              {/* CTA */}
-              <div className="mt-8">
-                <Link
-                  href="#skin-treatments"
-                  className="inline-flex items-center gap-2 text-sm font-medium text-primary transition-all duration-300 hover:gap-3"
-                >
-                  Explore Skin Treatments
-                  <ArrowRight className="h-4 w-4 text-accent" aria-hidden="true" />
-                </Link>
-              </div>
+                  </Link>
+                )
+              )}
             </div>
-          </div>
-        </div>
-
-        {/* Supporting Treatment Categories Grid */}
-        <div className="mb-12 sm:mb-16 lg:mb-20">
-          <div className="grid gap-6 sm:grid-cols-2 lg:gap-8">
-            {treatmentCategories.map((category) => (
-              <TreatmentCard
-                key={category.title}
-                category={category}
-                image={category.image}
-              />
-            ))}
-          </div>
-        </div>
-
-        {/* Bottom CTA */}
-        <div className="rounded-2xl border border-border bg-surface p-8 text-center shadow-sm sm:p-12 lg:p-16">
-          <h3 className="font-display text-h2 text-secondary">
-            Not sure which treatment is right for you?
-          </h3>
-          <p className="mt-4 mx-auto max-w-2xl text-lead text-foreground-muted">
-            Every skin and hair concern deserves an individual assessment. Book a
-            consultation to discuss your needs with Dr. Anuja Vaidya-Lathi.
-          </p>
-          <div className="mt-8">
-            <a
-              href={WHATSAPP_URL}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-2.5 rounded-full bg-secondary px-8 py-4 text-sm font-semibold text-secondary-foreground shadow-md transition-all duration-300 hover:-translate-y-0.5 hover:bg-secondary-hover hover:shadow-lg"
-            >
-              Book an Appointment
-              <ArrowRight className="h-4 w-4" aria-hidden="true" />
-            </a>
           </div>
         </div>
       </div>

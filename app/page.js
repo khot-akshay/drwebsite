@@ -2,6 +2,7 @@ import Hero from "@/components/Hero";
 import SkinConcerns from "@/components/SkinConcerns";
 import SkinHairConcerns from "@/components/SkinHairConcerns";
 import TreatmentsSection from "@/components/TreatmentsSection";
+import StatisticsSection from "@/components/StatisticsSection";
 import { Stethoscope, ShieldCheck, Sparkles } from "lucide-react";
 
 const highlights = [
@@ -34,6 +35,9 @@ export default function Home() {
 
       {/* Treatments & Procedures */}
       <TreatmentsSection />
+
+      {/* Statistics */}
+      <StatisticsSection />
     </div>
   );
 }
