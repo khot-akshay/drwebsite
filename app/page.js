@@ -1,0 +1,39 @@
+import Hero from "@/components/Hero";
+import SkinConcerns from "@/components/SkinConcerns";
+import SkinHairConcerns from "@/components/SkinHairConcerns";
+import TreatmentsSection from "@/components/TreatmentsSection";
+import { Stethoscope, ShieldCheck, Sparkles } from "lucide-react";
+
+const highlights = [
+  {
+    icon: Stethoscope,
+    title: "Expert Care",
+    description: "Experienced dermatologists dedicated to your skin health.",
+  },
+  {
+    icon: ShieldCheck,
+    title: "Trusted Practice",
+    description: "Evidence-based treatments in a safe, welcoming environment.",
+  },
+  {
+    icon: Sparkles,
+    title: "Personalized Plans",
+    description: "Tailored skincare solutions for every skin type.",
+  },
+];
+
+export default function Home() {
+  return (
+    <div className="bg-background">
+      <Hero />
+
+    
+
+      {/* Skin & Hair Concerns */}
+      <SkinHairConcerns />
+
+      {/* Treatments & Procedures */}
+      <TreatmentsSection />
+    </div>
+  );
+}
