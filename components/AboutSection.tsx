@@ -22,23 +22,7 @@ export default function AboutSection() {
       id="about"
       className="bg-background py-16 sm:py-20 lg:py-24 relative overflow-hidden"
     >
-      {/* Botanical decorations */}
-      <div className="absolute top-0 right-0 w-32 h-32 sm:w-48 sm:h-48 opacity-15">
-        <Image
-          src="/images/about.webp"
-          alt="Botanical decoration"
-          fill
-          className="object-contain"
-        />
-      </div>
-      <div className="absolute bottom-0 left-0 w-32 h-32 sm:w-48 sm:h-48 opacity-15 rotate-180">
-        <Image
-          src="/images/about.webp"
-          alt="Botanical decoration"
-          fill
-          className="object-contain"
-        />
-      </div>
+     
 
       <div className="mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-12 relative z-10">
         <div className="flex flex-col gap-12 lg:flex-row lg:items-center lg:gap-16">
@@ -47,9 +31,13 @@ export default function AboutSection() {
             <div className="relative aspect-[4/5] overflow-hidden rounded-2xl sm:aspect-[3/4] lg:aspect-[4/5]">
               {/* Placeholder for actual image */}
               <div className="absolute inset-0 flex items-center justify-center bg-primary-light">
-                <span className="text-sm font-medium uppercase tracking-wider text-primary-300">
-                  Dr. Anuja Vaidya-Lathi
-                </span>
+                <Image
+          src="/images/about.webp"
+          alt="Botanical decoration"
+          width={192}
+          height={192}
+          className="object-contain w-full h-full"
+        />
               </div>
               {/* Uncomment when actual image is available */}
               {/* <Image
