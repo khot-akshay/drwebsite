@@ -5,6 +5,8 @@ import TreatmentsSection from "@/components/TreatmentsSection";
 import StatisticsSection from "@/components/StatisticsSection";
 import WhyChooseUs from "@/components/WhyChooseUs";
 import AboutSection from "@/components/AboutSection";
+import FAQSection from "@/src/components/FAQSection";
+import ContactSection from "@/src/components/ContactSection";
 import { Stethoscope, ShieldCheck, Sparkles } from "lucide-react";
 
 const highlights = [
@@ -48,6 +50,10 @@ export default function Home() {
 
         {/* Why Choose Us */}
       <WhyChooseUs />
+
+      <FAQSection />
+
+      <ContactSection />
     </div>
   );
 }

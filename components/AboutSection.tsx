@@ -28,25 +28,15 @@ export default function AboutSection() {
         <div className="flex flex-col gap-12 lg:flex-row lg:items-center lg:gap-16">
           {/* Left: Doctor's Image */}
           <div className="lg:w-1/2">
-            <div className="relative aspect-[4/5] overflow-hidden rounded-2xl sm:aspect-[3/4] lg:aspect-[4/5]">
-              {/* Placeholder for actual image */}
-              <div className="absolute inset-0 flex items-center justify-center bg-primary-light">
-                <Image
-          src="/images/about.webp"
-          alt="Botanical decoration"
-          width={192}
-          height={192}
-          className="object-contain w-full h-full"
-        />
-              </div>
-              {/* Uncomment when actual image is available */}
-              {/* <Image
-                src="/images/about/doctor.webp"
+            <div className="relative aspect-[4/3] overflow-hidden rounded-2xl sm:aspect-[5/4] lg:aspect-[10/10]">
+              <Image
+                src="/images/about.webp"
                 alt="Dr. Anuja Vaidya-Lathi"
-                fill
+                width={700}
+                height={500}
                 sizes="(max-width: 1024px) 100vw, 50vw"
                 className="object-cover"
-              /> */}
+              />
             </div>
           </div>
 
