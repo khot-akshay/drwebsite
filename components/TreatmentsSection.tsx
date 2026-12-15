@@ -6,10 +6,10 @@ import Link from "next/link";
 import { ArrowRight, Droplets, Scissors, Sparkles, ShieldCheck, Sun } from "lucide-react";
 
 const categories = [
-  { id: "skin", label: "Skin Treatments", icon: Droplets },
-  { id: "hair", label: "Hair Treatments", icon: Scissors },
-  { id: "aesthetic", label: "Aesthetic Procedures", icon: Sparkles },
-  { id: "advanced", label: "Advanced Dermatology", icon: ShieldCheck },
+  { id: "skin", label: "Skin Treatments", icon: Droplets, image: "/images/treatments/skintriment.webp", alt: "Skin treatment procedures" },
+  { id: "hair", label: "Hair Treatments", icon: Scissors, image: "/images/treatments/hairetritment.webp", alt: "Hair treatment procedures" },
+  { id: "aesthetic", label: "Aesthetic Procedures", icon: Sparkles, image: "/images/treatments/procedure.webp", alt: "Aesthetic procedures" },
+  { id: "advanced", label: "Advanced Dermatology", icon: ShieldCheck, image: "/images/treatments/advanced.webp", alt: "Advanced dermatology treatments" },
 ];
 
 const treatmentsByCategory = {
@@ -24,11 +24,11 @@ const treatmentsByCategory = {
       title: "Acne Treatments",
       description: "Effective solutions for acne and active breakouts.",
     },
-    // {
-    //   icon: Sparkles,
-    //   title: "Skin Rejuvenation",
-    //   description: "Treatments for refreshed, radiant-looking skin.",
-    // },
+    {
+      icon: Sparkles,
+      title: "Skin Rejuvenation",
+      description: "Treatments for refreshed, radiant-looking skin.",
+    },
     {
       icon: Sun,
       title: "Microdermabrasion",
@@ -61,6 +61,11 @@ const treatmentsByCategory = {
       title: "Mesotherapy",
       description: "Nutrient-rich treatment for hair growth and health.",
     },
+    {
+      icon: Sun,
+      title: "Hair Spa",
+      description: "Therapeutic hair spa treatments for scalp health and hair nourishment.",
+    },
   ],
   aesthetic: [
     {
@@ -83,6 +88,11 @@ const treatmentsByCategory = {
       title: "Microneedling",
       description: "Collagen induction therapy for skin rejuvenation.",
     },
+    {
+      icon: Scissors,
+      title: "Dermal Fillers",
+      description: "Injectable fillers for volume restoration and facial contouring.",
+    },
   ],
   advanced: [
     {
@@ -104,6 +114,11 @@ const treatmentsByCategory = {
       icon: Droplets,
       title: "Pediatric Dermatology",
       description: "Specialized dermatological care for children.",
+    },
+    {
+      icon: Sparkles,
+      title: "Mole Removal",
+      description: "Safe removal of moles and skin tags for aesthetic and medical reasons.",
     },
   ],
 };
@@ -192,28 +207,21 @@ Treatments & Procedures          </h2>
         <div className="flex flex-col gap-8 lg:flex-row lg:items-center lg:gap-12">
           {/* Left: Image with Overlay */}
           <div className="lg:w-1/2">
-            <div className="relative aspect-[4/5] overflow-hidden rounded-2xl sm:aspect-[4/4] lg:aspect-[16/10]">
-              {/* Placeholder for actual image */}
-              <div className="absolute inset-0 flex items-center justify-center bg-[#DCE5D7]/20">
-                <span className="text-sm font-medium uppercase tracking-wider text-[#727263]/60">
-                  Woman with clear skin
-                </span>
-              </div>
-              {/* Uncomment when actual image is available */}
-              {/* <Image
-                src="/images/treatments/featured.webp"
-                alt="Woman with clear, radiant skin"
+            <div className="relative aspect-[4/5] overflow-hidden rounded-2xl sm:aspect-[4/4] lg:aspect-[12/10]">
+              <Image
+                src={categories.find((c) => c.id === activeCategory)?.image || "/images/treatments/skintriment.webp"}
+                alt={categories.find((c) => c.id === activeCategory)?.alt || "Treatment image"}
                 fill
                 sizes="(max-width: 1024px) 100vw, 50vw"
-                className="object-cover"
-              /> */}
+                className="object-fit"
+              />
 
               {/* Text Overlay */}
-              <div className="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-[#252F1D]/90 to-transparent p-6 sm:p-8">
+              {/* <div className="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-[#252F1D]/90 to-transparent p-6 sm:p-8">
                 <p className="font-display text-lg sm:text-xl font-medium text-white">
-                  Healthy, clear and radiant skin
+                  {categories.find((c) => c.id === activeCategory)?.label || "Treatments"}
                 </p>
-              </div>
+              </div> */}
             </div>
           </div>
 

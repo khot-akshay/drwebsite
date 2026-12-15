@@ -3,6 +3,11 @@ import SkinConcerns from "@/components/SkinConcerns";
 import SkinHairConcerns from "@/components/SkinHairConcerns";
 import TreatmentsSection from "@/components/TreatmentsSection";
 import StatisticsSection from "@/components/StatisticsSection";
+import WhyChooseUs from "@/components/WhyChooseUs";
+import AboutSection from "@/components/AboutSection";
+import FAQSection from "@/src/components/FAQSection";
+import ContactSection from "@/src/components/ContactSection";
+import TestimonialsSection from "@/src/components/TestimonialsSection";
 import { Stethoscope, ShieldCheck, Sparkles } from "lucide-react";
 
 const highlights = [
@@ -37,7 +42,23 @@ export default function Home() {
       <TreatmentsSection />
 
       {/* Statistics */}
-      <StatisticsSection />
+
+    
+
+      {/* About Section */}
+      <AboutSection />
+
+            <StatisticsSection />
+
+
+        {/* Why Choose Us */}
+      <WhyChooseUs />
+
+      <TestimonialsSection />
+
+      <FAQSection />
+
+      <ContactSection />
     </div>
   );
 }

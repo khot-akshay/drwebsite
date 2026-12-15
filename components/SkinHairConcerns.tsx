@@ -22,14 +22,14 @@ const concerns = [
     title: "Hair Fall & Hair Thinning",
     description:
       "Dermatological evaluation and care for hair fall and thinning concerns.",
-    image: "/images/concerns/hair-fall.webp",
+    image: "/images/concerns/hairfall.webp",
   },
   {
     id: "ageing",
     title: "Ageing & Skin Rejuvenation",
     description:
       "Explore treatments focused on skin texture, fine lines, and rejuvenation.",
-    image: "/images/concerns/ageing.webp",
+    image: "/images/concerns/aging.webp",
   },
 ];
 
@@ -62,20 +62,13 @@ export default function SkinHairConcerns() {
             >
               {/* Image */}
               <div className="relative aspect-[4/5] overflow-hidden bg-primary-light">
-                {/* Placeholder for actual image - replace with actual images */}
-                <div className="absolute inset-0 flex items-center justify-center text-primary-300">
-                  <span className="text-sm font-medium uppercase tracking-wider">
-                    {concern.id}
-                  </span>
-                </div>
-                {/* Uncomment when actual images are available */}
-                {/* <Image
+                <Image
                   src={concern.image}
                   alt={concern.title}
                   fill
                   sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
                   className="object-cover transition-transform duration-500 group-hover:scale-105"
-                /> */}
+                />
               </div>
 
               {/* Content */}
