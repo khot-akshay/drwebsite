@@ -56,25 +56,25 @@ const faqs = [
 
 export default function FAQSection() {
   return (
-    <section id="faq" className="bg-background py-20 sm:py-24 lg:py-32">
+    <section id="faq" className="bg-primary-light py-20 sm:py-24 lg:py-32">
       <div className="mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-12">
         <div className="grid gap-12 lg:grid-cols-[0.85fr_1.15fr] lg:gap-20">
           <div className="lg:sticky lg:top-28 lg:self-start">
-            <p className="flex items-center gap-3 text-[11px] font-semibold uppercase tracking-[0.3em] text-primary">
-              <span className="h-px w-10 bg-accent" aria-hidden="true" />
+            <p className="flex items-center gap-3 text-[11px] font-semibold uppercase tracking-[0.3em] text-[#4D5A35]">
+              <span className="h-px w-10 bg-[#B69B68]" aria-hidden="true" />
               Have questions?
             </p>
 
-            <h2 className="mt-5 font-display text-h2 text-secondary">
+            <h2 className="mt-5 font-display text-h2 text-[#252F1D]">
               Frequently Asked Questions
             </h2>
 
-            <p className="mt-5 max-w-xl text-base leading-relaxed text-foreground-muted sm:text-lg">
+            <p className="mt-5 max-w-xl text-base leading-relaxed text-[#727263] sm:text-lg">
               Find answers to common questions about skin and hair treatments,
               consultations and appointments at The Skin Hair Clinic, Pune.
             </p>
 
-            <p className="mt-6 max-w-xl text-sm leading-relaxed text-foreground-muted/80 sm:text-base">
+            <p className="mt-6 max-w-xl text-sm leading-relaxed text-[#727263]/80 sm:text-base">
               As a dermatologist in Pune, Dr. Anuja Vaidya-Lathi provides
               consultations for acne treatment in Pune, hair fall treatment in
               Pune and a wide range of other skin and hair concerns.
@@ -84,23 +84,23 @@ export default function FAQSection() {
           <div>
             <FAQAccordion faqs={faqs} />
 
-            <div className="mt-10 flex flex-col gap-5 border-t border-border/70 pt-8 sm:flex-row sm:items-center sm:justify-between">
-              <p className="font-display text-2xl text-secondary">
+            <div className="mt-10 flex flex-col gap-5 border-t border-[#D8D0C0]/70 pt-8 sm:flex-row sm:items-center sm:justify-between">
+              <p className="font-display text-2xl text-[#252F1D]">
                 Still have questions?
               </p>
 
               <a
                 href="tel:+919420178685"
-                className="group inline-flex items-center gap-3 text-sm font-semibold text-primary"
+                className="group inline-flex items-center gap-3 text-sm font-semibold text-[#4D5A35]"
               >
-                <span className="border-b border-accent/70 pb-1 transition-colors duration-300 group-hover:border-primary">
+                <span className="border-b border-[#B69B68]/70 pb-1 transition-colors duration-300 group-hover:border-[#4D5A35]">
                   Call for Appointment
                 </span>
-                <span className="font-medium text-foreground-muted">
+                <span className="font-medium text-[#727263]">
                   +91 94201 78685
                 </span>
                 <Phone
-                  className="h-4 w-4 text-accent transition-colors duration-300 group-hover:text-primary"
+                  className="h-4 w-4 text-[#B69B68] transition-colors duration-300 group-hover:text-[#4D5A35]"
                   aria-hidden="true"
                 />
               </a>

@@ -71,7 +71,7 @@ export default function ContactSection() {
             </div>
 
             {/* Phone Numbers */}
-            <div className="space-y-6">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
               <div className="flex items-start gap-4">
                 <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-primary-light/30">
                   <Phone className="h-6 w-6 text-secondary" aria-hidden="true" />
@@ -108,7 +108,7 @@ export default function ContactSection() {
             </div>
 
             {/* Appointment Notice */}
-            <div className="rounded-xl border border-accent/20 bg-surface-muted/50 p-6">
+            {/* <div className="rounded-xl border border-accent/20 bg-surface-muted/50 p-6">
               <p className="text-sm leading-relaxed text-foreground-muted">
                 <span className="font-medium text-secondary">
                   In-clinic consultations are available by prior appointment
@@ -117,7 +117,7 @@ export default function ContactSection() {
                 Please call before visiting. Online consultations are also
                 available.
               </p>
-            </div>
+            </div> */}
 
             {/* CTA Buttons */}
             <div className="flex flex-wrap gap-4">

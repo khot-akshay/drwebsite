@@ -4,13 +4,13 @@ const features = [
   {
     number: "01",
     icon: Layers,
-    title: "Comprehensive Skin & Hair Care",
+    title: "Skin & Hair Care",
     description: "Care for a wide range of skin and hair concerns.",
   },
   {
     number: "02",
     icon: UserRound,
-    title: "Personalised Treatment",
+    title: "Personalised care",
     description: "Treatment plans tailored to individual skin and hair needs.",
   },
   {
@@ -22,7 +22,7 @@ const features = [
   {
     number: "04",
     icon: HeartHandshake,
-    title: "Patient-Centred Care",
+    title: "Patient Centred Care",
     description: "Thoughtful attention from consultation to follow-up.",
   },
 ];
@@ -95,13 +95,8 @@ export default function WhyChooseUs() {
           {features.map((feature, index) => (
             <div
               key={feature.number}
-              className="flex flex-col items-center text-center relative"
+              className="flex flex-col items-center text-center relative rounded-2xl border border-border/50 bg-surface p-8"
             >
-              {/* Champagne vertical divider - between columns on desktop */}
-              {index < features.length - 1 && (
-                <div className="hidden lg:block absolute right-0 top-0 bottom-0 w-px bg-accent/40"></div>
-              )}
-
               {/* Icon background */}
               <div className="flex h-20 w-20 sm:h-24 sm:w-24 items-center justify-center rounded-full bg-primary-light/30 mb-6">
                 <feature.icon
@@ -111,9 +106,9 @@ export default function WhyChooseUs() {
               </div>
 
               {/* Number */}
-              <p className="text-sm font-medium text-accent mb-3 tracking-wider">
+              {/* <p className="text-sm font-medium text-accent mb-3 tracking-wider">
                 {feature.number}
-              </p>
+              </p> */}
 
               {/* Decorative line */}
               <div className="w-12 h-px bg-accent/40 mb-4"></div>
