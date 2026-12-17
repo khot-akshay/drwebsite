@@ -1,3 +1,6 @@
+"use client";
+
+import { motion } from "framer-motion";
 import { Layers, UserRound, Sparkles, HeartHandshake } from "lucide-react";
 
 const features = [
@@ -34,7 +37,18 @@ export default function WhyChooseUs() {
       className="bg-[#DCE5D7] py-20 sm:py-24 lg:py-32 relative overflow-hidden"
     >
       {/* Botanical decoration - top left */}
-      <div className="absolute top-0 left-0 w-48 h-48 sm:w-64 sm:h-64 opacity-10 pointer-events-none z-0">
+      <motion.div
+        animate={{
+          y: [0, -12, 0],
+        }}
+        transition={{
+          duration: 8,
+          repeat: Infinity,
+          ease: "easeInOut",
+          repeatDelay: 1,
+        }}
+        className="absolute top-0 left-0 w-48 h-48 sm:w-64 sm:h-64 opacity-10 pointer-events-none z-0"
+      >
         <svg
           viewBox="0 0 256 256"
           fill="none"
@@ -52,10 +66,21 @@ export default function WhyChooseUs() {
             className="text-primary/10"
           />
         </svg>
-      </div>
+      </motion.div>
 
       {/* Botanical decoration - bottom right */}
-      <div className="absolute bottom-0 right-0 w-48 h-48 sm:w-64 sm:h-64 opacity-10 pointer-events-none z-0">
+      <motion.div
+        animate={{
+          y: [0, 12, 0],
+        }}
+        transition={{
+          duration: 9,
+          repeat: Infinity,
+          ease: "easeInOut",
+          repeatDelay: 1,
+        }}
+        className="absolute bottom-0 right-0 w-48 h-48 sm:w-64 sm:h-64 opacity-10 pointer-events-none z-0"
+      >
         <svg
           viewBox="0 0 256 256"
           fill="none"
@@ -73,11 +98,17 @@ export default function WhyChooseUs() {
             className="text-primary/10"
           />
         </svg>
-      </div>
+      </motion.div>
 
       <div className="mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-12 relative z-10">
         {/* Section Header */}
-        <div className="text-center mb-16 sm:mb-20">
+        <motion.div
+          initial={{ opacity: 0, y: 40 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.15 }}
+          transition={{ duration: 0.8, ease: [0.25, 0.1, 0.25, 1] }}
+          className="text-center mb-16 sm:mb-20"
+        >
           <p className="text-sm font-medium uppercase tracking-widest text-primary mb-4">
             Our Approach
           </p>
@@ -88,22 +119,39 @@ export default function WhyChooseUs() {
             Personalised attention, experienced expertise and care that puts your
             needs first.
           </p>
-        </div>
+        </motion.div>
 
         {/* Feature Columns */}
-        <div className="flex flex-col sm:grid sm:grid-cols-2 lg:grid lg:grid-cols-4 gap-8 sm:gap-12 relative">
+        <motion.div
+          initial={{ opacity: 0 }}
+          whileInView={{ opacity: 1 }}
+          viewport={{ once: true, amount: 0.15 }}
+          transition={{ duration: 0.4 }}
+          className="flex flex-col sm:grid sm:grid-cols-2 lg:grid lg:grid-cols-4 gap-8 sm:gap-12 relative"
+        >
           {features.map((feature, index) => (
-            <div
+            <motion.div
               key={feature.number}
+              initial={{ opacity: 0, y: 25 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, amount: 0.15 }}
+              transition={{ duration: 0.6, ease: [0.25, 0.1, 0.25, 1], delay: index * 0.12 }}
+              whileHover={{ y: -5 }}
               className="flex flex-col items-center text-center relative rounded-2xl border border-border/50 bg-surface p-8"
             >
               {/* Icon background */}
-              <div className="flex h-20 w-20 sm:h-24 sm:w-24 items-center justify-center rounded-full bg-primary-light/30 mb-6">
+              <motion.div
+                initial={{ opacity: 0, scale: 0.85 }}
+                whileInView={{ opacity: 1, scale: 1 }}
+                viewport={{ once: true, amount: 0.15 }}
+                transition={{ duration: 0.5, ease: [0.25, 0.1, 0.25, 1], delay: 0.18 + index * 0.12 }}
+                className="flex h-20 w-20 sm:h-24 sm:w-24 items-center justify-center rounded-full bg-primary-light/30 mb-6"
+              >
                 <feature.icon
                   className="h-10 w-10 sm:h-12 sm:w-12 text-secondary"
                   aria-hidden="true"
                 />
-              </div>
+              </motion.div>
 
               {/* Number */}
               {/* <p className="text-sm font-medium text-accent mb-3 tracking-wider">
@@ -111,20 +159,38 @@ export default function WhyChooseUs() {
               </p> */}
 
               {/* Decorative line */}
-              <div className="w-12 h-px bg-accent/40 mb-4"></div>
+              <motion.div
+                initial={{ opacity: 0, scaleX: 0 }}
+                whileInView={{ opacity: 1, scaleX: 1 }}
+                viewport={{ once: true, amount: 0.15 }}
+                transition={{ duration: 0.5, ease: [0.25, 0.1, 0.25, 1], delay: 0.28 + index * 0.12 }}
+                className="w-12 h-px bg-accent/40 mb-4 origin-center"
+              ></motion.div>
 
               {/* Title */}
-              <h3 className="font-display text-xl sm:text-2xl text-secondary mb-3">
+              <motion.h3
+                initial={{ opacity: 0, y: 12 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, amount: 0.15 }}
+                transition={{ duration: 0.5, ease: [0.25, 0.1, 0.25, 1], delay: 0.35 + index * 0.12 }}
+                className="font-display text-xl sm:text-2xl text-secondary mb-3"
+              >
                 {feature.title}
-              </h3>
+              </motion.h3>
 
               {/* Description */}
-              <p className="text-sm sm:text-base text-foreground-muted leading-relaxed">
+              <motion.p
+                initial={{ opacity: 0, y: 12 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, amount: 0.15 }}
+                transition={{ duration: 0.5, ease: [0.25, 0.1, 0.25, 1], delay: 0.4 + index * 0.12 }}
+                className="text-sm sm:text-base text-foreground-muted leading-relaxed"
+              >
                 {feature.description}
-              </p>
-            </div>
+              </motion.p>
+            </motion.div>
           ))}
-        </div>
+        </motion.div>
       </div>
     </section>
   );

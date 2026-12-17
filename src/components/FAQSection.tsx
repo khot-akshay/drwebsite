@@ -1,4 +1,7 @@
+"use client";
+
 import { Phone } from "lucide-react";
+import { motion } from "framer-motion";
 import FAQAccordion from "./FAQAccordion";
 
 const faqs = [
@@ -59,7 +62,13 @@ export default function FAQSection() {
     <section id="faq" className="bg-primary-light py-20 sm:py-24 lg:py-32">
       <div className="mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-12">
         <div className="grid gap-12 lg:grid-cols-[0.85fr_1.15fr] lg:gap-20">
-          <div className="lg:sticky lg:top-28 lg:self-start">
+          <motion.div
+            initial={{ opacity: 0, y: 40 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.15 }}
+            transition={{ duration: 0.8, ease: [0.25, 0.1, 0.25, 1] }}
+            className="lg:sticky lg:top-28 lg:self-start"
+          >
             <p className="flex items-center gap-3 text-[11px] font-semibold uppercase tracking-[0.3em] text-[#4D5A35]">
               <span className="h-px w-10 bg-[#B69B68]" aria-hidden="true" />
               Have questions?
@@ -79,12 +88,23 @@ export default function FAQSection() {
               consultations for acne treatment in Pune, hair fall treatment in
               Pune and a wide range of other skin and hair concerns.
             </p>
-          </div>
+          </motion.div>
 
-          <div>
+          <motion.div
+            initial={{ opacity: 0, x: 40 }}
+            whileInView={{ opacity: 1, x: 0 }}
+            viewport={{ once: true, amount: 0.15 }}
+            transition={{ duration: 0.8, ease: [0.25, 0.1, 0.25, 1], delay: 0.15 }}
+          >
             <FAQAccordion faqs={faqs} />
 
-            <div className="mt-10 flex flex-col gap-5 border-t border-[#D8D0C0]/70 pt-8 sm:flex-row sm:items-center sm:justify-between">
+            <motion.div
+              initial={{ opacity: 0, y: 25 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, amount: 0.15 }}
+              transition={{ duration: 0.6, ease: [0.25, 0.1, 0.25, 1], delay: 0.3 }}
+              className="mt-10 flex flex-col gap-5 border-t border-[#D8D0C0]/70 pt-8 sm:flex-row sm:items-center sm:justify-between"
+            >
               <p className="font-display text-2xl text-[#252F1D]">
                 Still have questions?
               </p>
@@ -104,8 +124,8 @@ export default function FAQSection() {
                   aria-hidden="true"
                 />
               </a>
-            </div>
-          </div>
+            </motion.div>
+          </motion.div>
         </div>
       </div>
     </section>

@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { motion, AnimatePresence } from "framer-motion";
 import { Minus, Plus } from "lucide-react";
 
 type FAQItem = {
@@ -23,7 +24,14 @@ export default function FAQAccordion({ faqs }: { faqs: FAQItem[] }) {
         const panelId = `faq-panel-${index}`;
 
         return (
-          <div key={faq.question} className="border-b border-[#D8D0C0]/60 last:border-b-0">
+          <motion.div
+            key={faq.question}
+            initial={{ opacity: 0, y: 15 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.15 }}
+            transition={{ duration: 0.5, ease: [0.25, 0.1, 0.25, 1], delay: index * 0.1 }}
+            className="border-b border-[#D8D0C0]/60 last:border-b-0"
+          >
             <button
               id={buttonId}
               type="button"
@@ -44,7 +52,9 @@ export default function FAQAccordion({ faqs }: { faqs: FAQItem[] }) {
                 </span>
               </span>
 
-              <span
+              <motion.span
+                animate={{ rotate: isOpen ? 180 : 0 }}
+                transition={{ duration: 0.4, ease: [0.25, 0.1, 0.25, 1] }}
                 className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-full border transition-all duration-300 ${
                   isOpen
                     ? "border-[#4D5A35]/30 bg-[#FFFDF8] text-[#4D5A35]"
@@ -57,24 +67,26 @@ export default function FAQAccordion({ faqs }: { faqs: FAQItem[] }) {
                 ) : (
                   <Plus className="h-4 w-4" aria-hidden="true" />
                 )}
-              </span>
+              </motion.span>
             </button>
 
-            <div
-              id={panelId}
-              className="grid transition-[grid-template-rows,opacity] duration-500 ease-[cubic-bezier(0.16,1,0.3,1)]"
-              style={{
-                gridTemplateRows: isOpen ? "1fr" : "0fr",
-                opacity: isOpen ? 1 : 0,
-              }}
-            >
-              <div className="min-h-0 overflow-hidden">
-                <p className="max-w-2xl pb-7 pr-12 text-[15px] leading-relaxed text-[#727263] sm:pl-12">
-                  {faq.answer}
-                </p>
-              </div>
-            </div>
-          </div>
+            <AnimatePresence mode="wait">
+              {isOpen && (
+                <motion.div
+                  id={panelId}
+                  initial={{ height: 0, opacity: 0 }}
+                  animate={{ height: "auto", opacity: 1 }}
+                  exit={{ height: 0, opacity: 0 }}
+                  transition={{ duration: 0.5, ease: [0.25, 0.1, 0.25, 1] }}
+                  className="overflow-hidden"
+                >
+                  <p className="max-w-2xl pb-7 pr-12 text-[15px] leading-relaxed text-[#727263] sm:pl-12">
+                    {faq.answer}
+                  </p>
+                </motion.div>
+              )}
+            </AnimatePresence>
+          </motion.div>
         );
       })}
     </div>

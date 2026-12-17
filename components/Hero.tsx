@@ -1,8 +1,9 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import Image from "next/image";
 import Link from "next/link";
+import { motion } from "framer-motion";
 import {
   ArrowRight,
   Menu,
@@ -10,27 +11,53 @@ import {
   ShieldCheck,
   Award,
   BadgeCheck,
-  Flower2,
+  Phone,
+  Star,
 } from "lucide-react";
 
 const WHATSAPP_URL =
-  "https://wa.me/919876543210?text=Hello%2C%20I%27d%20like%20to%20book%20a%20dermatology%20consultation.";
+  "https://wa.me/919420178685?text=Hello%2C%20I%27d%20like%20to%20book%20a%20dermatology%20consultation.";
+const APPOINTMENT_PHONE = "+91 94201 78685";
+
+// TODO: Replace with real clinic data
+const trustStats = [
+  { icon: Star, label: "4.9 Google Rating" },
+  { icon: Award, label: "10+ Years Experience" },
+  { icon: BadgeCheck, label: "MD Dermatology" },
+];
 
 const navLinks: { label: string; href: string }[] = [
   { label: "Home", href: "#home" },
   { label: "About", href: "#about" },
   { label: "Treatments", href: "#treatments" },
-  { label: "Skin Concerns", href: "#skin-concerns" },
-  { label: "Results", href: "#results" },
-  { label: "Testimonials", href: "#testimonials" },
-  { label: "FAQ", href: "#faq" },
+  { label: "Contact", href: "#contact" },
 ];
 
 const trustItems = [
-  { icon: ShieldCheck, label: "Safe & Trusted" },
+  { icon: ShieldCheck, label: "Personalised Treatments" },
   { icon: Award, label: "Expert Care" },
-  { icon: BadgeCheck, label: "Proven Results" },
 ];
+
+const CLINIC_HOURS = "Pune · Mon–Sat, 10am–7pm";
+
+// Custom hook to check for reduced motion preference
+function usePrefersReducedMotion() {
+  const [prefersReducedMotion, setPrefersReducedMotion] = useState(false);
+
+  useEffect(() => {
+    const mediaQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
+    setPrefersReducedMotion(mediaQuery.matches);
+
+    const handler = (event: MediaQueryListEvent) => {
+      setPrefersReducedMotion(event.matches);
+    };
+
+    mediaQuery.addEventListener("change", handler);
+    return () => mediaQuery.removeEventListener("change", handler);
+  }, []);
+
+  return prefersReducedMotion;
+}
 
 function WhatsAppIcon({ className }: { className?: string }) {
   return (
@@ -46,12 +73,31 @@ function WhatsAppIcon({ className }: { className?: string }) {
 }
 
 function BotanicalSprig({ className }: { className?: string }) {
+  const prefersReducedMotion = usePrefersReducedMotion();
+  
   return (
-    <svg
+    <motion.svg
       viewBox="0 0 120 160"
       fill="none"
       className={className}
       aria-hidden="true"
+      animate={
+        prefersReducedMotion
+          ? undefined
+          : {
+              y: [0, -8, 0],
+            }
+      }
+      transition={
+        prefersReducedMotion
+          ? { duration: 0 }
+          : {
+              duration: 5,
+              repeat: Infinity,
+              ease: "easeInOut",
+              repeatDelay: 1,
+            }
+      }
     >
       <path
         d="M60 150 C58 110 62 70 60 20"
@@ -90,46 +136,42 @@ function BotanicalSprig({ className }: { className?: string }) {
         opacity="0.25"
       />
       <circle cx="60" cy="18" r="5" fill="currentColor" opacity="0.3" />
-    </svg>
+    </motion.svg>
   );
 }
 
 export default function Hero() {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
+  const prefersReducedMotion = usePrefersReducedMotion();
 
   return (
     <section id="home" className="relative overflow-hidden bg-background">
       {/* ---------- Transparent header ---------- */}
       <header className="absolute inset-x-0 top-0 z-50">
         <div className="mx-auto flex h-20 max-w-[1440px] items-center justify-between px-5 sm:px-8 lg:px-12">
-          {/* Brand */}
-          <Link
-            href="#home"
-            className="flex items-center gap-3"
-            aria-label="Skin Expert — back to top"
-          >
-            <span className="flex h-11 w-11 items-center justify-center rounded-full bg-primary text-primary-foreground shadow-sm">
-              <Flower2 className="h-5 w-5" aria-hidden="true" />
-            </span>
-            <span className="leading-tight">
-              <span className="block font-display text-lg font-semibold text-secondary">
-                The Skin Hair Clinic
-              </span>
-              <span className="block text-[10px] font-medium uppercase tracking-[0.24em] text-foreground-muted">
-                Dr. Anuja Vaidya-Lathi
-              </span>
-            </span>
-          </Link>
+          {/* Left side: Logo + Navigation */}
+          <div className="flex items-center gap-8 xl:gap-12">
+            <Link
+              href="#home"
+              className="flex items-center"
+              aria-label="The Skin Hair Clinic — back to top"
+            >
+              <Image
+                src="/logo.webp"
+                alt="The Skin Hair Clinic logo"
+                width={180}
+                height={50}
+                className="mt-12"
+              />
+            </Link>
 
-          {/* Desktop navigation + CTA on the right */}
-          <div className="hidden lg:flex items-center gap-8 xl:gap-10">
-            <nav aria-label="Primary">
+            <nav aria-label="Primary" className="hidden lg:block">
               <ul className="flex items-center gap-8 xl:gap-10">
                 {navLinks.map((link) => (
                   <li key={link.href}>
                     <a
                       href={link.href}
-                      className="text-[13px] font-medium tracking-wide text-foreground-muted transition-colors duration-200 hover:text-primary"
+                      className="text-sm font-medium tracking-wide text-secondary transition-colors duration-200 hover:text-primary"
                     >
                       {link.label}
                     </a>
@@ -137,33 +179,46 @@ export default function Hero() {
                 ))}
               </ul>
             </nav>
-
-            {/* WhatsApp CTA */}
-            <a
-              href={WHATSAPP_URL}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 rounded-full bg-[#25d366] px-5 py-2.5 text-[13px] font-semibold text-white shadow-sm transition-all duration-200 hover:shadow-md"
-            >
-              <WhatsAppIcon className="h-4 w-4" />
-              Book on WhatsApp
-            </a>
           </div>
 
-          {/* Mobile toggle */}
-          <button
-            type="button"
-            className="inline-flex items-center justify-center rounded-full p-2.5 text-secondary transition-colors duration-200 hover:bg-primary-light lg:hidden"
-            aria-label={isMenuOpen ? "Close menu" : "Open menu"}
-            aria-expanded={isMenuOpen}
-            onClick={() => setIsMenuOpen((prev) => !prev)}
-          >
-            {isMenuOpen ? (
-              <X className="h-6 w-6" aria-hidden="true" />
-            ) : (
-              <Menu className="h-6 w-6" aria-hidden="true" />
-            )}
-          </button>
+          {/* Right side: Mobile toggle + Desktop CTAs */}
+          <div className="flex items-center gap-4">
+            {/* Desktop: Phone link + WhatsApp CTA */}
+            <div className="hidden lg:flex items-center gap-4">
+              <a
+                href={`tel:${APPOINTMENT_PHONE.replace(/\s/g, "")}`}
+                className="text-sm font-medium text-secondary hover:text-primary transition-colors duration-200"
+                aria-label={`Call ${APPOINTMENT_PHONE}`}
+              >
+                {APPOINTMENT_PHONE}
+              </a>
+              <a
+                href={WHATSAPP_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-2 rounded-full bg-secondary px-4 py-2 text-xs font-semibold text-white shadow-sm transition-all duration-200 hover:shadow-md"
+                aria-label="Book consultation via WhatsApp"
+              >
+                <WhatsAppIcon className="h-3.5 w-3.5" aria-hidden="true" />
+                Book on WhatsApp
+              </a>
+            </div>
+
+            {/* Mobile toggle */}
+            <button
+              type="button"
+              className="inline-flex items-center justify-center rounded-full p-2.5 text-secondary transition-colors duration-200 hover:bg-primary-light lg:hidden"
+              aria-label={isMenuOpen ? "Close menu" : "Open menu"}
+              aria-expanded={isMenuOpen}
+              onClick={() => setIsMenuOpen((prev) => !prev)}
+            >
+              {isMenuOpen ? (
+                <X className="h-6 w-6" aria-hidden="true" />
+              ) : (
+                <Menu className="h-6 w-6" aria-hidden="true" />
+              )}
+            </button>
+          </div>
         </div>
 
         {/* Mobile menu */}
@@ -187,9 +242,10 @@ export default function Hero() {
                 href={WHATSAPP_URL}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="mt-4 inline-flex w-full items-center justify-center gap-2 rounded-full bg-[#25d366] px-5 py-3 text-sm font-semibold text-white shadow-sm"
+                className="mt-4 inline-flex w-full items-center justify-center gap-2 rounded-full bg-secondary px-5 py-3 text-sm font-semibold text-white shadow-sm"
+                aria-label="Book consultation via WhatsApp"
               >
-                <WhatsAppIcon className="h-4 w-4" />
+                <WhatsAppIcon className="h-4 w-4" aria-hidden="true" />
                 Book on WhatsApp
               </a>
             </nav>
@@ -198,56 +254,126 @@ export default function Hero() {
       </header>
 
       {/* ---------- Hero body ---------- */}
-      <div className="relative lg:h-[720px] ">
+      <div className="relative lg:h-[720px]">
         {/* Full background image */}
-        <div className="absolute inset-0">
+        <motion.div
+          initial={{ opacity: 0, scale: 1.05 }}
+          animate={{ opacity: 1, scale: 1 }}
+          transition={
+            prefersReducedMotion
+              ? { duration: 0 }
+              : { duration: 1.5, ease: [0.25, 0.1, 0.25, 1] }
+          }
+          className="absolute inset-0"
+        >
           <Image
             src="/images/hero.webp"
-            alt="Woman with naturally glowing skin, eyes gently closed and hand touching her cheek, in soft natural light"
+            alt="Woman with healthy radiant skin in a skincare setting"
             fill
             priority
             sizes="100vw"
-            className=""
+            className="object-cover lg:object-fill"
           />
           {/* Gradient overlay: light on left for text readability, fades to transparent on right */}
-          <div className="absolute inset-0 bg-gradient-to-r from-surface via-surface/20 to-transparent" />
-        </div>
+          <div className="absolute inset-0 bg-gradient-to-r from-surface via-surface/50 lg:via-surface/30 to-transparent" />
+        </motion.div>
 
         {/* Content overlay */}
         <div className="relative z-10 mx-auto flex max-w-[1440px] flex-col justify-center px-5 py-32 sm:px-10 lg:px-14 lg:py-0 xl:px-20 lg:h-full">
-          <p className="flex items-center gap-3 text-[11px] font-semibold uppercase tracking-[0.3em] text-primary">
-            <span className="h-px w-10 bg-accent" aria-hidden="true" />
-            Healthy Skin. Happy You.
-          </p>
+        
 
-          <h1 className="mt-6 font-display text-h1 font-medium leading-[1.08] text-secondary sm:text-[3rem] lg:text-[3.4rem] xl:text-[4rem]">
-            Advanced Dermatology
+          <motion.h1
+            initial={{ opacity: 0, y: 35 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={
+              prefersReducedMotion
+                ? { duration: 0 }
+                : { duration: 0.9, ease: [0.25, 0.1, 0.25, 1], delay: 0.2 }
+            }
+            className="mt-4 font-display text-h1 font-medium leading-[1.08] text-secondary sm:text-[3rem] lg:text-[3.4rem] xl:text-[4rem] max-w-[640px]"
+          >
+            Dermatologist in Pune 
             <br />
             <em className="font-normal italic text-accent">
-              for Timeless Beauty
+              Healthy Skin & Hair
             </em>
-          </h1>
+          </motion.h1>
 
-          <p className="mt-6 max-w-md text-[15px] leading-relaxed text-foreground-muted sm:text-base">
-            Expert care, personalized treatments and visible results.
-          </p>
+          <motion.p
+            initial={{ opacity: 0, y: 25 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={
+              prefersReducedMotion
+                ? { duration: 0 }
+                : { duration: 0.8, ease: [0.25, 0.1, 0.25, 1], delay: 0.35 }
+            }
+            className="mt-6 max-w-lg text-base sm:text-lg lg:text-xl font-medium leading-relaxed text-secondary/90"
+          >
+            Expert treatment for acne, pigmentation and hair with{" "}
+            <strong className="font-semibold text-secondary">Dr. Anuja Vaidya-Lathi</strong>
+            {" "}at The Skin Hair Clinic, Pune.
+          </motion.p>
 
-          <div className="mt-9">
-            <a
-              href="#booking"
-              className="inline-flex items-center gap-2.5 rounded-full bg-secondary px-8 py-4 text-sm font-semibold text-secondary-foreground shadow-md transition-all duration-300 hover:-translate-y-0.5 hover:bg-secondary-hover hover:shadow-lg"
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={
+              prefersReducedMotion
+                ? { duration: 0 }
+                : { duration: 0.7, ease: [0.25, 0.1, 0.25, 1], delay: 0.45 }
+            }
+            className="mt-8 flex flex-wrap gap-4"
+          >
+            <motion.a
+              href={WHATSAPP_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              whileHover={prefersReducedMotion ? undefined : { scale: 1.05 }}
+              whileTap={prefersReducedMotion ? undefined : { scale: 0.98 }}
+              transition={{ duration: 0.3 }}
+              className="inline-flex items-center gap-2.5 rounded-full bg-secondary px-7 py-4 text-sm font-semibold text-white shadow-sm transition-all duration-200 hover:shadow-md"
+              aria-label="Book consultation via WhatsApp"
             >
-              Book Consultation
-              <ArrowRight className="h-4 w-4" aria-hidden="true" />
-            </a>
-          </div>
+              <WhatsAppIcon className="h-4 w-4" aria-hidden="true" />
+              Book via WhatsApp
+            </motion.a>
+            <motion.a
+              href={`tel:${APPOINTMENT_PHONE.replace(/\s/g, "")}`}
+              whileHover={prefersReducedMotion ? undefined : { scale: 1.05 }}
+              whileTap={prefersReducedMotion ? undefined : { scale: 0.98 }}
+              transition={{ duration: 0.3 }}
+              className="inline-flex items-center gap-2.5 rounded-full border border-primary px-7 py-4 text-sm font-semibold text-primary transition-all duration-200 hover:bg-primary hover:text-white"
+              aria-label="Call for appointment at +91 94201 78685"
+            >
+              <Phone className="h-4 w-4" aria-hidden="true" />
+              Call for Appointment
+            </motion.a>
+          </motion.div>
+
+         
 
           {/* Trust indicators */}
-          <ul className="mt-10 flex flex-wrap items-center gap-x-7 gap-y-3">
+          <motion.ul
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            transition={
+              prefersReducedMotion
+                ? { duration: 0 }
+                : { duration: 0.6, ease: [0.25, 0.1, 0.25, 1], delay: 0.55 }
+            }
+            className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-3"
+          >
             {trustItems.map((item, index) => (
-              <li
+              <motion.li
                 key={item.label}
-                className="flex items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.18em] text-foreground-muted"
+                initial={{ opacity: 0, y: 15 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={
+                  prefersReducedMotion
+                    ? { duration: 0 }
+                    : { duration: 0.5, ease: [0.25, 0.1, 0.25, 1], delay: 0.65 + index * 0.12 }
+                }
+                className="flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.18em] text-secondary/80"
               >
                 {index > 0 && (
                   <span
@@ -260,9 +386,47 @@ export default function Hero() {
                   aria-hidden="true"
                 />
                 {item.label}
-              </li>
+              </motion.li>
             ))}
-          </ul>
+          </motion.ul>
+
+          {/* Trust stats row */}
+          {/* <motion.ul
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            transition={
+              prefersReducedMotion
+                ? { duration: 0 }
+                : { duration: 0.6, ease: [0.25, 0.1, 0.25, 1], delay: 0.65 }
+            }
+            className="mt-6 flex flex-wrap items-center gap-x-6 gap-y-3"
+          >
+            {trustStats.map((item, index) => (
+              <motion.li
+                key={item.label}
+                initial={{ opacity: 0, y: 15 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={
+                  prefersReducedMotion
+                    ? { duration: 0 }
+                    : { duration: 0.5, ease: [0.25, 0.1, 0.25, 1], delay: 0.7 + index * 0.1 }
+                }
+                className="flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.18em] text-secondary/80"
+              >
+                {index > 0 && (
+                  <span
+                    className="mr-2 h-1 w-1 rounded-full bg-accent"
+                    aria-hidden="true"
+                  />
+                )}
+                <item.icon
+                  className="h-4 w-4 text-primary"
+                  aria-hidden="true"
+                />
+                {item.label}
+              </motion.li>
+            ))}
+          </motion.ul> */}
         </div>
       </div>
     </section>
