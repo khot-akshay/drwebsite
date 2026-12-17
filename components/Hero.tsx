@@ -3,6 +3,7 @@
 import { useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
+import { motion } from "framer-motion";
 import {
   ArrowRight,
   Menu,
@@ -10,7 +11,6 @@ import {
   ShieldCheck,
   Award,
   BadgeCheck,
-  Flower2,
 } from "lucide-react";
 
 const WHATSAPP_URL =
@@ -20,10 +20,7 @@ const navLinks: { label: string; href: string }[] = [
   { label: "Home", href: "#home" },
   { label: "About", href: "#about" },
   { label: "Treatments", href: "#treatments" },
-  { label: "Skin Concerns", href: "#skin-concerns" },
-  { label: "Results", href: "#results" },
-  { label: "Testimonials", href: "#testimonials" },
-  { label: "FAQ", href: "#faq" },
+  { label: "Contact", href: "#contact" },
 ];
 
 const trustItems = [
@@ -47,11 +44,20 @@ function WhatsAppIcon({ className }: { className?: string }) {
 
 function BotanicalSprig({ className }: { className?: string }) {
   return (
-    <svg
+    <motion.svg
       viewBox="0 0 120 160"
       fill="none"
       className={className}
       aria-hidden="true"
+      animate={{
+        y: [0, -8, 0],
+      }}
+      transition={{
+        duration: 5,
+        repeat: Infinity,
+        ease: "easeInOut",
+        repeatDelay: 1,
+      }}
     >
       <path
         d="M60 150 C58 110 62 70 60 20"
@@ -90,7 +96,7 @@ function BotanicalSprig({ className }: { className?: string }) {
         opacity="0.25"
       />
       <circle cx="60" cy="18" r="5" fill="currentColor" opacity="0.3" />
-    </svg>
+    </motion.svg>
   );
 }
 
@@ -102,28 +108,23 @@ export default function Hero() {
       {/* ---------- Transparent header ---------- */}
       <header className="absolute inset-x-0 top-0 z-50">
         <div className="mx-auto flex h-20 max-w-[1440px] items-center justify-between px-5 sm:px-8 lg:px-12">
-          {/* Brand */}
-          <Link
-            href="#home"
-            className="flex items-center gap-3"
-            aria-label="Skin Expert — back to top"
-          >
-            <span className="flex h-11 w-11 items-center justify-center rounded-full bg-primary text-primary-foreground shadow-sm">
-              <Flower2 className="h-5 w-5" aria-hidden="true" />
-            </span>
-            <span className="leading-tight">
-              <span className="block font-display text-lg font-semibold text-secondary">
-                The Skin Hair Clinic
-              </span>
-              <span className="block text-[10px] font-medium uppercase tracking-[0.24em] text-foreground-muted">
-                Dr. Anuja Vaidya-Lathi
-              </span>
-            </span>
-          </Link>
+          {/* Left side: Logo + Navigation */}
+          <div className="flex items-center gap-8 xl:gap-12">
+            <Link
+              href="#home"
+              className="flex items-center"
+              aria-label="The Skin Hair Clinic — back to top"
+            >
+              <Image
+                src="/logo.webp"
+                alt="The Skin Hair Clinic Logo"
+                className="mt-12"
+                width={180}
+                height={50}
+              />
+            </Link>
 
-          {/* Desktop navigation + CTA on the right */}
-          <div className="hidden lg:flex items-center gap-8 xl:gap-10">
-            <nav aria-label="Primary">
+            <nav aria-label="Primary" className="hidden lg:block">
               <ul className="flex items-center gap-8 xl:gap-10">
                 {navLinks.map((link) => (
                   <li key={link.href}>
@@ -137,33 +138,36 @@ export default function Hero() {
                 ))}
               </ul>
             </nav>
+          </div>
 
-            {/* WhatsApp CTA */}
+          {/* Right side: Mobile toggle + WhatsApp CTA */}
+          <div className="flex items-center gap-4">
+            {/* Mobile toggle */}
+            <button
+              type="button"
+              className="inline-flex items-center justify-center rounded-full p-2.5 text-secondary transition-colors duration-200 hover:bg-primary-light lg:hidden"
+              aria-label={isMenuOpen ? "Close menu" : "Open menu"}
+              aria-expanded={isMenuOpen}
+              onClick={() => setIsMenuOpen((prev) => !prev)}
+            >
+              {isMenuOpen ? (
+                <X className="h-6 w-6" aria-hidden="true" />
+              ) : (
+                <Menu className="h-6 w-6" aria-hidden="true" />
+              )}
+            </button>
+
+            {/* Desktop: WhatsApp CTA */}
             <a
               href={WHATSAPP_URL}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 rounded-full bg-[#25d366] px-5 py-2.5 text-[13px] font-semibold text-white shadow-sm transition-all duration-200 hover:shadow-md"
+              className="hidden lg:inline-flex items-center gap-2 rounded-full bg-[#25d366] px-5 py-2.5 text-[13px] font-semibold text-white shadow-sm transition-all duration-200 hover:shadow-md"
             >
               <WhatsAppIcon className="h-4 w-4" />
               Book on WhatsApp
             </a>
           </div>
-
-          {/* Mobile toggle */}
-          <button
-            type="button"
-            className="inline-flex items-center justify-center rounded-full p-2.5 text-secondary transition-colors duration-200 hover:bg-primary-light lg:hidden"
-            aria-label={isMenuOpen ? "Close menu" : "Open menu"}
-            aria-expanded={isMenuOpen}
-            onClick={() => setIsMenuOpen((prev) => !prev)}
-          >
-            {isMenuOpen ? (
-              <X className="h-6 w-6" aria-hidden="true" />
-            ) : (
-              <Menu className="h-6 w-6" aria-hidden="true" />
-            )}
-          </button>
         </div>
 
         {/* Mobile menu */}
@@ -200,7 +204,12 @@ export default function Hero() {
       {/* ---------- Hero body ---------- */}
       <div className="relative lg:h-[720px] ">
         {/* Full background image */}
-        <div className="absolute inset-0">
+        <motion.div
+          initial={{ opacity: 0, scale: 1.05 }}
+          animate={{ opacity: 1, scale: 1 }}
+          transition={{ duration: 1.5, ease: [0.25, 0.1, 0.25, 1] }}
+          className="absolute inset-0"
+        >
           <Image
             src="/images/hero.webp"
             alt="Woman with naturally glowing skin, eyes gently closed and hand touching her cheek, in soft natural light"
@@ -211,28 +220,48 @@ export default function Hero() {
           />
           {/* Gradient overlay: light on left for text readability, fades to transparent on right */}
           <div className="absolute inset-0 bg-gradient-to-r from-surface via-surface/20 to-transparent" />
-        </div>
+        </motion.div>
 
         {/* Content overlay */}
         <div className="relative z-10 mx-auto flex max-w-[1440px] flex-col justify-center px-5 py-32 sm:px-10 lg:px-14 lg:py-0 xl:px-20 lg:h-full">
-          <p className="flex items-center gap-3 text-[11px] font-semibold uppercase tracking-[0.3em] text-primary">
+          <motion.p
+            initial={{ opacity: 0, y: 25 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.8, ease: [0.25, 0.1, 0.25, 1], delay: 0.1 }}
+            className="flex items-center gap-3 text-[11px] font-semibold uppercase tracking-[0.3em] text-primary"
+          >
             <span className="h-px w-10 bg-accent" aria-hidden="true" />
             Healthy Skin. Happy You.
-          </p>
+          </motion.p>
 
-          <h1 className="mt-6 font-display text-h1 font-medium leading-[1.08] text-secondary sm:text-[3rem] lg:text-[3.4rem] xl:text-[4rem]">
+          <motion.h1
+            initial={{ opacity: 0, y: 35 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.9, ease: [0.25, 0.1, 0.25, 1], delay: 0.2 }}
+            className="mt-6 font-display text-h1 font-medium leading-[1.08] text-secondary sm:text-[3rem] lg:text-[3.4rem] xl:text-[4rem]"
+          >
             Advanced Dermatology
             <br />
             <em className="font-normal italic text-accent">
               for Timeless Beauty
             </em>
-          </h1>
+          </motion.h1>
 
-          <p className="mt-6 max-w-md text-[15px] leading-relaxed text-foreground-muted sm:text-base">
+          <motion.p
+            initial={{ opacity: 0, y: 25 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.8, ease: [0.25, 0.1, 0.25, 1], delay: 0.35 }}
+            className="mt-6 max-w-md text-[15px] leading-relaxed text-foreground-muted sm:text-base"
+          >
             Expert care, personalized treatments and visible results.
-          </p>
+          </motion.p>
 
-          <div className="mt-9">
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.7, ease: [0.25, 0.1, 0.25, 1], delay: 0.45 }}
+            className="mt-9"
+          >
             <a
               href="#booking"
               className="inline-flex items-center gap-2.5 rounded-full bg-secondary px-8 py-4 text-sm font-semibold text-secondary-foreground shadow-md transition-all duration-300 hover:-translate-y-0.5 hover:bg-secondary-hover hover:shadow-lg"
@@ -240,13 +269,21 @@ export default function Hero() {
               Book Consultation
               <ArrowRight className="h-4 w-4" aria-hidden="true" />
             </a>
-          </div>
+          </motion.div>
 
           {/* Trust indicators */}
-          <ul className="mt-10 flex flex-wrap items-center gap-x-7 gap-y-3">
+          <motion.ul
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            transition={{ duration: 0.6, ease: [0.25, 0.1, 0.25, 1], delay: 0.55 }}
+            className="mt-10 flex flex-wrap items-center gap-x-7 gap-y-3"
+          >
             {trustItems.map((item, index) => (
-              <li
+              <motion.li
                 key={item.label}
+                initial={{ opacity: 0, y: 15 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.5, ease: [0.25, 0.1, 0.25, 1], delay: 0.65 + index * 0.12 }}
                 className="flex items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.18em] text-foreground-muted"
               >
                 {index > 0 && (
@@ -260,9 +297,9 @@ export default function Hero() {
                   aria-hidden="true"
                 />
                 {item.label}
-              </li>
+              </motion.li>
             ))}
-          </ul>
+          </motion.ul>
         </div>
       </div>
     </section>

@@ -3,6 +3,7 @@
 import { useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
+import { motion, AnimatePresence } from "framer-motion";
 import { ArrowRight, Droplets, Scissors, Sparkles, ShieldCheck, Sun } from "lucide-react";
 
 const categories = [
@@ -132,7 +133,18 @@ export default function TreatmentsSection() {
       className="bg-[#DCE5D7] py-16 sm:py-20 lg:py-24 relative overflow-hidden"
     >
       {/* Botanical decorations */}
-      <div className="absolute top-0 left-0 w-32 h-32 sm:w-48 sm:h-48 opacity-20">
+      <motion.div
+        animate={{
+          y: [0, -10, 0],
+        }}
+        transition={{
+          duration: 6,
+          repeat: Infinity,
+          ease: "easeInOut",
+          repeatDelay: 1,
+        }}
+        className="absolute top-0 left-0 w-32 h-32 sm:w-48 sm:h-48 opacity-20"
+      >
         <svg viewBox="0 0 100 100" fill="none" className="text-[#4D5A35]">
           <path
             d="M50 100 C48 60 52 20 50 10"
@@ -151,8 +163,19 @@ export default function TreatmentsSection() {
             opacity="0.4"
           />
         </svg>
-      </div>
-      <div className="absolute bottom-0 right-0 w-32 h-32 sm:w-48 sm:h-48 opacity-20 rotate-180">
+      </motion.div>
+      <motion.div
+        animate={{
+          y: [0, 10, 0],
+        }}
+        transition={{
+          duration: 7,
+          repeat: Infinity,
+          ease: "easeInOut",
+          repeatDelay: 1,
+        }}
+        className="absolute bottom-0 right-0 w-32 h-32 sm:w-48 sm:h-48 opacity-20 rotate-180"
+      >
         <svg viewBox="0 0 100 100" fill="none" className="text-[#4D5A35]">
           <path
             d="M50 100 C48 60 52 20 50 10"
@@ -171,26 +194,40 @@ export default function TreatmentsSection() {
             opacity="0.4"
           />
         </svg>
-      </div>
+      </motion.div>
 
       <div className="mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-12 relative z-10">
         {/* Section Header */}
-        <div className="mb-10 text-center sm:mb-12 lg:mb-16">
-        
+        <motion.div
+          initial={{ opacity: 0, y: 40 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.15 }}
+          transition={{ duration: 0.8, ease: [0.25, 0.1, 0.25, 1] }}
+          className="mb-10 text-center sm:mb-12 lg:mb-16"
+        >
           <h2 className="mt-4 font-display text-h2 text-[#252F1D]">
 Treatments & Procedures          </h2>
           <p className="mt-4 mx-auto max-w-2xl text-lead text-[#727263]">
             Discover personalised treatments designed to restore, rejuvenate and enhance your skin and hair.
           </p>
-        </div>
+        </motion.div>
 
         {/* Category Buttons */}
-        <div className="mb-12 flex flex-wrap justify-center gap-3 sm:gap-4">
+        <motion.div
+          initial={{ opacity: 0, y: 25 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.15 }}
+          transition={{ duration: 0.6, ease: [0.25, 0.1, 0.25, 1], delay: 0.1 }}
+          className="mb-12 flex flex-wrap justify-center gap-3 sm:gap-4"
+        >
           {categories.map((category) => (
-            <button
+            <motion.button
               key={category.id}
               type="button"
               onClick={() => setActiveCategory(category.id)}
+              whileHover={{ scale: 1.05 }}
+              whileTap={{ scale: 0.98 }}
+              transition={{ duration: 0.3 }}
               className={`flex items-center gap-2 rounded-full px-6 py-3 text-sm font-medium transition-all duration-300 ${
                 activeCategory === category.id
                   ? "bg-[#4D5A35] text-white shadow-md"
@@ -199,70 +236,98 @@ Treatments & Procedures          </h2>
             >
               <category.icon className="h-4 w-4" aria-hidden="true" />
               {category.label}
-            </button>
+            </motion.button>
           ))}
-        </div>
+        </motion.div>
 
         {/* Main Content: Image + Treatment List */}
         <div className="flex flex-col gap-8 lg:flex-row lg:items-center lg:gap-12">
           {/* Left: Image with Overlay */}
-          <div className="lg:w-1/2">
+          <motion.div
+            initial={{ opacity: 0, x: -40 }}
+            whileInView={{ opacity: 1, x: 0 }}
+            viewport={{ once: true, amount: 0.15 }}
+            transition={{ duration: 0.8, ease: [0.25, 0.1, 0.25, 1], delay: 0.2 }}
+            className="lg:w-1/2"
+          >
             <div className="relative aspect-[4/5] overflow-hidden rounded-2xl sm:aspect-[4/4] lg:aspect-[12/10]">
-              <Image
-                src={categories.find((c) => c.id === activeCategory)?.image || "/images/treatments/skintriment.webp"}
-                alt={categories.find((c) => c.id === activeCategory)?.alt || "Treatment image"}
-                fill
-                sizes="(max-width: 1024px) 100vw, 50vw"
-                className="object-fit"
-              />
-
-              {/* Text Overlay */}
-              {/* <div className="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-[#252F1D]/90 to-transparent p-6 sm:p-8">
-                <p className="font-display text-lg sm:text-xl font-medium text-white">
-                  {categories.find((c) => c.id === activeCategory)?.label || "Treatments"}
-                </p>
-              </div> */}
+              <AnimatePresence mode="wait">
+                <motion.div
+                  key={activeCategory}
+                  initial={{ opacity: 0, scale: 0.92 }}
+                  animate={{ opacity: 1, scale: 1 }}
+                  exit={{ opacity: 0, scale: 1.05 }}
+                  transition={{ duration: 0.5, ease: [0.25, 0.1, 0.25, 1] }}
+                  className="absolute inset-0"
+                >
+                  <Image
+                    src={categories.find((c) => c.id === activeCategory)?.image || "/images/treatments/skintriment.webp"}
+                    alt={categories.find((c) => c.id === activeCategory)?.alt || "Treatment image"}
+                    fill
+                    sizes="(max-width: 1024px) 100vw, 50vw"
+                    className="object-cover"
+                  />
+                </motion.div>
+              </AnimatePresence>
             </div>
-          </div>
+          </motion.div>
 
           {/* Right: Treatment List */}
-          <div className="lg:w-1/2">
-            <div className="space-y-4">
+          <motion.div
+            initial={{ opacity: 0, x: 40 }}
+            whileInView={{ opacity: 1, x: 0 }}
+            viewport={{ once: true, amount: 0.15 }}
+            transition={{ duration: 0.8, ease: [0.25, 0.1, 0.25, 1], delay: 0.3 }}
+            className="lg:w-1/2"
+          >
+            <motion.div
+              key={activeCategory}
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              transition={{ duration: 0.4 }}
+              className="space-y-4"
+            >
               {treatmentsByCategory[activeCategory as keyof typeof treatmentsByCategory]?.map(
-                (treatment) => (
-                  <Link
+                (treatment, index) => (
+                  <motion.div
                     key={treatment.title}
-                    href={`#${treatment.title.toLowerCase().replace(/\s+/g, "-")}`}
-                    className="group flex items-start gap-4 rounded-xl border border-[#DCE5D7]/30 bg-[#FFFDF8] p-5 shadow-sm transition-all duration-300 hover:shadow-md hover:border-[#B69B68]/50"
+                    initial={{ opacity: 0, y: 18 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    transition={{ duration: 0.5, ease: [0.25, 0.1, 0.25, 1], delay: index * 0.1 }}
                   >
-                    {/* Icon */}
-                    <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-lg bg-[#DCE5D7]/20">
-                      <treatment.icon
-                        className="h-6 w-6 text-[#4D5A35]"
+                    <Link
+                      href={`#${treatment.title.toLowerCase().replace(/\s+/g, "-")}`}
+                      className="group flex items-start gap-4 rounded-xl border border-[#DCE5D7]/30 bg-[#FFFDF8] p-5 shadow-sm transition-all duration-300 hover:shadow-md hover:border-[#B69B68]/50 hover:-translate-y-0.5"
+                    >
+                      {/* Icon */}
+                      <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-lg bg-[#DCE5D7]/20">
+                        <treatment.icon
+                          className="h-6 w-6 text-[#4D5A35]"
+                          aria-hidden="true"
+                        />
+                      </div>
+
+                      {/* Content */}
+                      <div className="flex-1">
+                        <h3 className="font-display text-base font-medium text-[#252F1D] sm:text-lg">
+                          {treatment.title}
+                        </h3>
+                        <p className="mt-1 text-sm text-[#727263]">
+                          {treatment.description}
+                        </p>
+                      </div>
+
+                      {/* Arrow */}
+                      <ArrowRight
+                        className="mt-1 h-5 w-5 text-[#B69B68] transition-transform duration-300 group-hover:translate-x-1"
                         aria-hidden="true"
                       />
-                    </div>
-
-                    {/* Content */}
-                    <div className="flex-1">
-                      <h3 className="font-display text-base font-medium text-[#252F1D] sm:text-lg">
-                        {treatment.title}
-                      </h3>
-                      <p className="mt-1 text-sm text-[#727263]">
-                        {treatment.description}
-                      </p>
-                    </div>
-
-                    {/* Arrow */}
-                    <ArrowRight
-                      className="mt-1 h-5 w-5 text-[#B69B68] transition-transform duration-300 group-hover:translate-x-1"
-                      aria-hidden="true"
-                    />
-                  </Link>
+                    </Link>
+                  </motion.div>
                 )
               )}
-            </div>
-          </div>
+            </motion.div>
+          </motion.div>
         </div>
       </div>
     </section>

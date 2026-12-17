@@ -1,3 +1,6 @@
+"use client";
+
+import { motion } from "framer-motion";
 import { MapPin, Phone, Navigation, Flower2 } from "lucide-react";
 
 const CLINIC_ADDRESS =
@@ -31,9 +34,20 @@ export default function ContactSection() {
       <div className="mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-12">
         <div className="grid gap-12 lg:grid-cols-2 lg:gap-16">
           {/* Left: Clinic Information */}
-          <div className="space-y-10">
+          <motion.div
+            initial={{ opacity: 0, x: -40 }}
+            whileInView={{ opacity: 1, x: 0 }}
+            viewport={{ once: true, amount: 0.15 }}
+            transition={{ duration: 0.8, ease: [0.25, 0.1, 0.25, 1] }}
+            className="space-y-10"
+          >
             {/* Section Header */}
-            <div>
+            <motion.div
+              initial={{ opacity: 0, y: 25 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, amount: 0.15 }}
+              transition={{ duration: 0.6, ease: [0.25, 0.1, 0.25, 1], delay: 0.1 }}
+            >
               <p className="flex items-center gap-3 text-[11px] font-semibold uppercase tracking-[0.3em] text-primary">
                 <span className="h-px w-10 bg-accent" aria-hidden="true" />
                 Get in Touch
@@ -46,10 +60,16 @@ export default function ContactSection() {
                 Vaidya-Lathi at The Skin Hair Clinic for consultations related
                 to skin, hair and cosmetic dermatology.
               </p>
-            </div>
+            </motion.div>
 
             {/* Address */}
-            <div className="flex items-start gap-4">
+            <motion.div
+              initial={{ opacity: 0, y: 18 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, amount: 0.15 }}
+              transition={{ duration: 0.5, ease: [0.25, 0.1, 0.25, 1], delay: 0.2 }}
+              className="flex items-start gap-4"
+            >
               <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-primary-light/30">
                 <MapPin className="h-6 w-6 text-secondary" aria-hidden="true" />
               </div>
@@ -68,11 +88,23 @@ export default function ContactSection() {
                   Get Directions
                 </a>
               </div>
-            </div>
+            </motion.div>
 
             {/* Phone Numbers */}
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
-              <div className="flex items-start gap-4">
+            <motion.div
+              initial={{ opacity: 0 }}
+              whileInView={{ opacity: 1 }}
+              viewport={{ once: true, amount: 0.15 }}
+              transition={{ duration: 0.4 }}
+              className="grid grid-cols-1 sm:grid-cols-2 gap-6"
+            >
+              <motion.div
+                initial={{ opacity: 0, y: 18 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, amount: 0.15 }}
+                transition={{ duration: 0.5, ease: [0.25, 0.1, 0.25, 1], delay: 0.3 }}
+                className="flex items-start gap-4"
+              >
                 <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-primary-light/30">
                   <Phone className="h-6 w-6 text-secondary" aria-hidden="true" />
                 </div>
@@ -87,9 +119,15 @@ export default function ContactSection() {
                     {APPOINTMENT_PHONE}
                   </a>
                 </div>
-              </div>
+              </motion.div>
 
-              <div className="flex items-start gap-4">
+              <motion.div
+                initial={{ opacity: 0, y: 18 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, amount: 0.15 }}
+                transition={{ duration: 0.5, ease: [0.25, 0.1, 0.25, 1], delay: 0.38 }}
+                className="flex items-start gap-4"
+              >
                 <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-primary-light/30">
                   <Phone className="h-6 w-6 text-secondary" aria-hidden="true" />
                 </div>
@@ -104,8 +142,8 @@ export default function ContactSection() {
                     {CLINIC_CONTACT}
                   </a>
                 </div>
-              </div>
-            </div>
+              </motion.div>
+            </motion.div>
 
             {/* Appointment Notice */}
             {/* <div className="rounded-xl border border-accent/20 bg-surface-muted/50 p-6">
@@ -120,28 +158,46 @@ export default function ContactSection() {
             </div> */}
 
             {/* CTA Buttons */}
-            <div className="flex flex-wrap gap-4">
-              <a
+            <motion.div
+              initial={{ opacity: 0, y: 18 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, amount: 0.15 }}
+              transition={{ duration: 0.5, ease: [0.25, 0.1, 0.25, 1], delay: 0.4 }}
+              className="flex flex-wrap gap-4"
+            >
+              <motion.a
                 href={WHATSAPP_URL}
                 target="_blank"
                 rel="noopener noreferrer"
+                whileHover={{ scale: 1.05 }}
+                whileTap={{ scale: 0.98 }}
+                transition={{ duration: 0.3 }}
                 className="inline-flex items-center gap-2.5 rounded-full bg-[#25d366] px-7 py-4 text-sm font-semibold text-white shadow-sm transition-all duration-200 hover:shadow-md"
               >
                 <WhatsAppIcon className="h-4 w-4" aria-hidden="true" />
                 Book via WhatsApp
-              </a>
-              <a
+              </motion.a>
+              <motion.a
                 href={`tel:${APPOINTMENT_PHONE.replace(/\s/g, "")}`}
+                whileHover={{ scale: 1.05 }}
+                whileTap={{ scale: 0.98 }}
+                transition={{ duration: 0.3 }}
                 className="inline-flex items-center gap-2.5 rounded-full border border-primary px-7 py-4 text-sm font-semibold text-primary transition-all duration-200 hover:bg-primary hover:text-white"
               >
                 <Phone className="h-4 w-4" aria-hidden="true" />
                 Call for Appointment
-              </a>
-            </div>
-          </div>
+              </motion.a>
+            </motion.div>
+          </motion.div>
 
           {/* Right: Google Maps Embed */}
-          <div className="relative min-h-[350px] overflow-hidden rounded-2xl border border-border lg:min-h-[500px]">
+          <motion.div
+            initial={{ opacity: 0, x: 40 }}
+            whileInView={{ opacity: 1, x: 0 }}
+            viewport={{ once: true, amount: 0.15 }}
+            transition={{ duration: 0.8, ease: [0.25, 0.1, 0.25, 1], delay: 0.2 }}
+            className="relative min-h-[350px] overflow-hidden rounded-2xl border border-border lg:min-h-[500px]"
+          >
             <iframe
               src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3783.2385673849!2d73.8427!3d18.5145!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3bc2b9d2d2d2d2d2%3A0x1d2d2d2d2d2d2d2d!2sSwojas%20Capital%2C%20Law%20College%20Road%2C%20Pune!5e0!3m2!1sen!2sin!4v1620000000000!5m2!1sen!2sin"
               width="100%"
@@ -153,7 +209,7 @@ export default function ContactSection() {
               title="The Skin Hair Clinic Location Map - Dermatologist near Law College Road, Pune"
               className="absolute inset-0"
             />
-          </div>
+          </motion.div>
         </div>
       </div>
     </section>

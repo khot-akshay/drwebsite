@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, useEffect, useRef } from "react";
+import { motion } from "framer-motion";
 import { Star, Quote } from "lucide-react";
 
 // Check for reduced motion preference
@@ -64,80 +65,38 @@ function StarRating({ rating }: { rating: number }) {
 }
 
 export default function TestimonialsSection() {
-  const [currentIndex, setCurrentIndex] = useState(0);
   const [isPaused, setIsPaused] = useState(false);
-  const [cardsPerView, setCardsPerView] = useState(3);
-  const [touchStart, setTouchStart] = useState(0);
   const containerRef = useRef<HTMLDivElement>(null);
 
-  // Determine cards per view based on screen size
-  useEffect(() => {
-    const updateCardsPerView = () => {
-      if (window.innerWidth >= 1024) {
-        setCardsPerView(3);
-      } else if (window.innerWidth >= 640) {
-        setCardsPerView(2);
-      } else {
-        setCardsPerView(1);
-      }
-    };
-
-    updateCardsPerView();
-    window.addEventListener("resize", updateCardsPerView);
-    return () => window.removeEventListener("resize", updateCardsPerView);
-  }, []);
-
-  // Auto-scroll carousel (respects reduced motion)
+  // Continuous auto-scroll animation
   useEffect(() => {
     if (isPaused || prefersReducedMotion()) return;
 
-    const interval = setInterval(() => {
-      setCurrentIndex((prev) => {
-        const maxIndex = testimonials.length - cardsPerView;
-        return prev >= maxIndex ? 0 : prev + 1;
-      });
-    }, 3500);
+    const container = containerRef.current;
+    if (!container) return;
 
-    return () => clearInterval(interval);
-  }, [isPaused, cardsPerView]);
+    let animationId: number;
+    let position = 0;
+    const speed = 0.2; // pixels per frame
 
-  // Touch swipe handlers
-  const handleTouchStart = (e: React.TouchEvent) => {
-    setTouchStart(e.touches[0].clientX);
-  };
+    const animate = () => {
+      position -= speed;
+      const cardWidth = container.firstElementChild?.getBoundingClientRect().width || 350;
+      const gap = 24; // gap-6 in pixels
 
-  const handleTouchEnd = (e: React.TouchEvent) => {
-    const touchEnd = e.changedTouches[0].clientX;
-    const diff = touchStart - touchEnd;
+      // Reset position for seamless infinite loop
+      if (Math.abs(position) >= cardWidth + gap) {
+        position = 0;
+      }
 
-    if (diff > 50) {
-      // Swipe left - next
-      const maxIndex = testimonials.length - cardsPerView;
-      setCurrentIndex((prev) => Math.min(maxIndex, prev + 1));
-    } else if (diff < -50) {
-      // Swipe right - previous
-      setCurrentIndex((prev) => Math.max(0, prev - 1));
-    }
-  };
+      container.style.transform = `translateX(${position}px)`;
+      animationId = requestAnimationFrame(animate);
+    };
 
-  // Handle keyboard navigation
-  const handleKeyDown = (e: React.KeyboardEvent) => {
-    if (e.key === "ArrowLeft") {
-      setCurrentIndex((prev) => Math.max(0, prev - 1));
-    } else if (e.key === "ArrowRight") {
-      const maxIndex = testimonials.length - cardsPerView;
-      setCurrentIndex((prev) => Math.min(maxIndex, prev + 1));
-    }
-  };
+    animationId = requestAnimationFrame(animate);
 
-  // Handle dot click
-  const goToSlide = (index: number) => {
-    const maxIndex = testimonials.length - cardsPerView;
-    setCurrentIndex(Math.min(index, maxIndex));
-  };
-
-  // Calculate total slides for pagination
-  const totalSlides = testimonials.length - cardsPerView + 1;
+    return () => cancelAnimationFrame(animationId);
+  }, [isPaused]);
 
   return (
     <section
@@ -146,7 +105,13 @@ export default function TestimonialsSection() {
     >
       <div className="mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-12">
         {/* Section Header */}
-        <div className="mb-12 text-center sm:mb-16">
+        <motion.div
+          initial={{ opacity: 0, y: 40 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.15 }}
+          transition={{ duration: 0.8, ease: [0.25, 0.1, 0.25, 1] }}
+          className="mb-12 text-center sm:mb-16"
+        >
           <p className="text-[11px] font-semibold uppercase tracking-[0.3em] text-primary mb-4">
             Patient Testimonials
           </p>
@@ -157,42 +122,32 @@ export default function TestimonialsSection() {
             Real experiences and feedback from patients who trust us with their
             skin and hair care.
           </p>
-        </div>
+        </motion.div>
 
         {/* Carousel Container */}
-        <div
-          className="relative"
+        <motion.div
+          initial={{ opacity: 0 }}
+          whileInView={{ opacity: 1 }}
+          viewport={{ once: true, amount: 0.15 }}
+          transition={{ duration: 0.6, delay: 0.2 }}
+          className="relative overflow-hidden"
           onMouseEnter={() => setIsPaused(true)}
           onMouseLeave={() => setIsPaused(false)}
-          onFocus={() => setIsPaused(true)}
-          onBlur={() => setIsPaused(false)}
-          onKeyDown={handleKeyDown}
-          onTouchStart={handleTouchStart}
-          onTouchEnd={handleTouchEnd}
-          tabIndex={0}
           role="region"
           aria-label="Patient testimonials carousel"
         >
           {/* Cards Container */}
           <div
             ref={containerRef}
-            className={`flex gap-6 will-change-transform ${
-              prefersReducedMotion()
-                ? "transition-none"
-                : "transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)]"
-            }`}
-            style={{
-              transform: `translateX(-${currentIndex * (100 / cardsPerView)}%)`,
-            }}
+            className="flex gap-6 will-change-transform"
           >
-            {/* Render testimonials twice for infinite loop effect */}
-            {[...testimonials, ...testimonials].map((testimonial, index) => {
+            {/* Render testimonials 4 times for seamless infinite loop */}
+            {[...testimonials, ...testimonials, ...testimonials, ...testimonials].map((testimonial, index) => {
               const originalIndex = index % testimonials.length;
               return (
                 <div
                   key={`${testimonial.id}-${index}`}
-                  className="flex-shrink-0 w-full sm:w-1/2 lg:w-1/3"
-                  style={{ width: `${100 / cardsPerView}%` }}
+                  className="flex-shrink-0 w-[300px] sm:w-[calc(50%-12px)] lg:w-[calc(33.333%-16px)]"
                 >
                   <div className="h-full rounded-2xl border border-border/50 bg-surface p-8 shadow-sm">
                     {/* Rating */}
@@ -226,25 +181,7 @@ export default function TestimonialsSection() {
               );
             })}
           </div>
-
-          {/* Pagination Dots */}
-          <div className="mt-8 flex justify-center gap-2">
-            {Array.from({ length: totalSlides }).map((_, index) => (
-              <button
-                key={index}
-                type="button"
-                onClick={() => goToSlide(index)}
-                className={`h-2 w-2 rounded-full transition-all duration-300 ${
-                  index === currentIndex
-                    ? "w-8 bg-primary"
-                    : "bg-accent/40 hover:bg-accent/60"
-                }`}
-                aria-label={`Go to testimonial ${index + 1}`}
-                aria-current={index === currentIndex ? "true" : undefined}
-              />
-            ))}
-          </div>
-        </div>
+        </motion.div>
       </div>
     </section>
   );
