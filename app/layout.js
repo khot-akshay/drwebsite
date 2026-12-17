@@ -15,11 +15,11 @@ const playfair = Playfair_Display({
 
 export const metadata = {
   title: {
-    default: "The Skin Hair Clinic | Dr. Anuja Vaidya-Lathi",
+    default: "Dermatologist in Pune for Healthy Skin & Hair | The Skin Hair Clinic",
     template: "%s | The Skin Hair Clinic",
   },
   description:
-    "Expert dermatology care by Dr. Anuja Vaidya-Lathi — personalized treatments for skin and hair concerns at The Skin Hair Clinic.",
+    "Discover personalised skin and hair care from Dr. Anuja Vaidya-Lathi at The Skin Hair Clinic, Pune. Expert dermatology treatments for acne, pigmentation, hair fall and cosmetic concerns.",
 };
 
 export default function RootLayout({ children }) {
