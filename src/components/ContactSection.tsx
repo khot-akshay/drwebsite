@@ -191,25 +191,28 @@ export default function ContactSection() {
           </motion.div>
 
           {/* Right: Google Maps Embed */}
-          <motion.div
-            initial={{ opacity: 0, x: 40 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true, amount: 0.15 }}
-            transition={{ duration: 0.8, ease: [0.25, 0.1, 0.25, 1], delay: 0.2 }}
-            className="relative min-h-[350px] overflow-hidden rounded-2xl border border-border lg:min-h-[500px]"
-          >
-            <iframe
-              src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3783.2385673849!2d73.8427!3d18.5145!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3bc2b9d2d2d2d2d2%3A0x1d2d2d2d2d2d2d2d!2sSwojas%20Capital%2C%20Law%20College%20Road%2C%20Pune!5e0!3m2!1sen!2sin!4v1620000000000!5m2!1sen!2sin"
-              width="100%"
-              height="100%"
-              style={{ border: 0 }}
-              allowFullScreen
-              loading="lazy"
-              referrerPolicy="no-referrer-when-downgrade"
-              title="The Skin Hair Clinic Location Map - Dermatologist near Law College Road, Pune"
-              className="absolute inset-0"
-            />
-          </motion.div>
+          
+<motion.div
+  initial={{ opacity: 0, x: 40 }}
+  whileInView={{ opacity: 1, x: 0 }}
+  viewport={{ once: true, amount: 0.15 }}
+  transition={{
+    duration: 0.8,
+    ease: [0.25, 0.1, 0.25, 1],
+    delay: 0.2,
+  }}
+  className="relative h-[350px] w-full overflow-hidden rounded-2xl border border-border sm:h-[420px] lg:h-[500px]"
+>
+  <iframe
+    src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3783.2385673849!2d73.8427!3d18.5145!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3bc2b9d2d2d2d2d2%3A0x1d2d2d2d2d2d2d2d!2sSwojas%20Capital%2C%20Law%20College%20Road%2C%20Pune!5e0!3m2!1sen!2sin!4v1620000000000!5m2!1sen!2sin"
+    className="absolute inset-0 block h-full w-full border-0"
+    allowFullScreen
+    loading="lazy"
+    referrerPolicy="no-referrer-when-downgrade"
+    title="The Skin Hair Clinic Location Map - Dermatologist near Law College Road, Pune"
+  />
+</motion.div>
+
         </div>
       </div>
     </section>

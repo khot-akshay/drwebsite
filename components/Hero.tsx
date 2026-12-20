@@ -295,7 +295,7 @@ export default function Hero() {
             Dermatologist in Pune 
             <br />
             <em className="font-normal italic text-accent">
-              Healthy Skin & Hair
+              for Healthy Skin & Hair
             </em>
           </motion.h1>
 
