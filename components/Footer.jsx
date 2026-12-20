@@ -4,22 +4,22 @@ const contactItems = [
   {
     icon: MapPin,
     label: "Address",
-    value: "123 Skin Care Avenue, Medical District",
+    value: "Office No. 203, 3rd Floor, Swojas Capital, Law College Road, above Hotel Atithi, Erandwane, Pune, Maharashtra 411038",
   },
   {
     icon: Phone,
     label: "Phone",
-    value: "+91 12345 67890",
-  },
-  {
-    icon: Mail,
-    label: "Email",
-    value: "care@skinexpert.example",
+    value: "+91 94201 78685",
   },
   {
     icon: Clock,
-    label: "Hours",
-    value: "Mon – Sat: 9:00 AM – 7:00 PM",
+    label: "Weekday Hours",
+    value: "Mon – Fri: 11:30 AM – 2:30 PM",
+  },
+  {
+    icon: Clock,
+    label: "Saturday Hours",
+    value: "Sat: 11 AM – 2 PM",
   },
 ];
 
@@ -67,7 +67,7 @@ export default async function Footer() {
               Contact
             </h2>
             <ul className="mt-4 space-y-3 text-sm">
-              {contactItems.slice(0, 3).map((item) => (
+              {contactItems.slice(0, 2).map((item) => (
                 <li key={item.label} className="flex items-start gap-3">
                   <item.icon
                     className="mt-0.5 h-4 w-4 shrink-0 text-primary-400"
@@ -87,7 +87,7 @@ export default async function Footer() {
               Clinic Hours
             </h2>
             <ul className="mt-4 space-y-3 text-sm">
-              {contactItems.slice(3).map((item) => (
+              {contactItems.slice(2).map((item) => (
                 <li key={item.label} className="flex items-start gap-3">
                   <item.icon
                     className="mt-0.5 h-4 w-4 shrink-0 text-primary-400"
@@ -102,7 +102,7 @@ export default async function Footer() {
           </div>
         </div>
 
-        <div className="mt-10 border-t border-white/10 pt-6 text-center text-sm text-secondary-foreground/60">
+        <div className="mt-4 border-t border-white/10 pt-4 text-center text-sm text-secondary-foreground/60">
           © {await CopyrightYear()} The Skin Hair Clinic. All rights reserved.
         </div>
       </div>

@@ -10,28 +10,28 @@ const concerns = [
     id: "acne",
     title: "Acne & Acne Scars",
     description:
-      "Care for acne, breakouts, and post-acne scarring with targeted treatments.",
+      "Personalised dermatological care for acne, breakouts and acne scars.",
     image: "/images/concerns/acne.webp",
   },
   {
     id: "pigmentation",
-    title: "Pigmentation ",
+    title: "Pigmentation",
     description:
-      "Care for dark spots, melasma, and uneven skin tone with advanced solutions.",
+      "Treatments for dark spots, melasma and uneven skin tone concerns.",
     image: "/images/concerns/pigmentation.webp",
   },
   {
     id: "hair-fall",
     title: "Hair Fall & Hair Thinning",
     description:
-      "Dermatological evaluation and care for hair fall and thinning concerns.",
+      "Dermatological care for hair loss, thinning hair and scalp concerns.",
     image: "/images/concerns/hairfall.webp",
   },
   {
     id: "ageing",
     title: "Ageing & Skin Rejuvenation",
     description:
-      "Explore treatments focused on skin texture, fine lines, and rejuvenation.",
+      "Treatments for fine lines, ageing concerns and improved skin texture.",
     image: "/images/concerns/aging.webp",
   },
 ];
@@ -52,11 +52,10 @@ export default function SkinHairConcerns() {
           className="mb-12 text-center sm:mb-16 lg:mb-20"
         >
           <h2 className="mt-4 font-display text-h2 text-secondary">
-            What's bothering you?
+            Skin & Hair Problems We Treat
           </h2>
           <p className="mt-4 mx-auto max-w-2xl text-lead text-foreground-muted">
-            Every skin and hair concern is unique. Explore how we can help you
-            understand your concern and find the right treatment approach.
+            Explore personalised skin and hair treatments for acne, pigmentation, hair fall and other concerns at The Skin Hair Clinic, Pune.
           </p>
         </motion.div>
 

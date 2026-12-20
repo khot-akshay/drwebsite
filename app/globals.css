@@ -250,9 +250,9 @@ h4,
   letter-spacing: var(--ls-tight);
 }
 
-p {
+/* p {
   color: var(--foreground-muted);
-}
+} */
 
 /* ---------- Selection ---------- */
 

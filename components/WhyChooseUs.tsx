@@ -7,26 +7,26 @@ const features = [
   {
     number: "01",
     icon: Layers,
-    title: "Skin & Hair Care",
-    description: "Care for a wide range of skin and hair concerns.",
+    title: "Skin & Hair Expertise",
+    description: "Care for a wide range of skin, hair and scalp concerns.",
   },
   {
     number: "02",
     icon: UserRound,
-    title: "Personalised care",
-    description: "Treatment plans tailored to individual skin and hair needs.",
+    title: "Skin & Hair Solutions ",
+    description: "Treatments tailored to your individual skin and hair needs.",
   },
   {
     number: "03",
     icon: Sparkles,
-    title: "Advanced Procedures",
-    description: "Medical, aesthetic and dermatological procedures.",
+    title:"Skin Procedures",
+    description: "Medical, cosmetic and aesthetic care.",
   },
   {
     number: "04",
     icon: HeartHandshake,
-    title: "Patient Centred Care",
-    description: "Thoughtful attention from consultation to follow-up.",
+    title: "Patient-Centred Care",
+    description: "Thoughtful guidance from consultation to follow-up.",
   },
 ];
 
@@ -113,11 +113,10 @@ export default function WhyChooseUs() {
             Our Approach
           </p>
           <h2 className="font-display text-3xl sm:text-4xl lg:text-5xl text-secondary leading-tight mb-4">
-            Why Choose The Skin Hair Clinic?
+            Why Choose The Skin Hair Clinic in Pune?
           </h2>
           <p className="text-base sm:text-lg text-foreground-muted max-w-2xl mx-auto">
-            Personalised attention, experienced expertise and care that puts your
-            needs first.
+            Experience personalised dermatology care focused on your skin, hair and individual treatment needs.
           </p>
         </motion.div>
 

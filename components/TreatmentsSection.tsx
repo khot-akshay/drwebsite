@@ -206,10 +206,9 @@ export default function TreatmentsSection() {
           className="mb-10 text-center sm:mb-12 lg:mb-16"
         >
           <h2 className="mt-4 font-display text-h2 text-[#252F1D]">
-Treatments & Procedures          </h2>
+Dermatology Treatments & Procedures in Pune       </h2>
           <p className="mt-4 mx-auto max-w-2xl text-lead text-[#727263]">
-            Discover personalised treatments designed to restore, rejuvenate and enhance your skin and hair.
-          </p>
+Explore expert skin, hair and aesthetic treatments in Pune <br/> for healthier-looking skin and hair.          </p>
         </motion.div>
 
         {/* Category Buttons */}
