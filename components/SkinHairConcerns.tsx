@@ -54,7 +54,7 @@ export default function SkinHairConcerns() {
           <h2 className="mt-4 font-display text-h2 text-secondary">
             Skin & Hair Problems We Treat
           </h2>
-          <p className="mt-4 mx-auto max-w-2xl text-lead text-foreground-muted">
+          <p className="mt-4 mx-auto max-w-2xl text-lead text-[#565D4D]">
             Explore personalised skin and hair treatments for acne, pigmentation, hair fall and other concerns at The Skin Hair Clinic, Pune.
           </p>
         </motion.div>
