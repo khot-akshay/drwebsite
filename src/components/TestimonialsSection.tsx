@@ -2,7 +2,7 @@
 
 import { useState, useEffect, useRef } from "react";
 import { motion } from "framer-motion";
-import { Star, Quote } from "lucide-react";
+import { Star, Quote, ChevronLeft, ChevronRight } from "lucide-react";
 
 // Check for reduced motion preference
 const prefersReducedMotion = () => {
@@ -46,6 +46,13 @@ const testimonials = [
     rating: 5,
     text: "Replace with genuine patient review. Share specific experience about treatment and results.",
   },
+  {
+    id: 6,
+    name: "Patient Name",
+    location: "Pune",
+    rating: 5,
+    text: "Replace with genuine patient review. Share specific experience about treatment and results.",
+  },
 ];
 
 function StarRating({ rating }: { rating: number }) {
@@ -67,6 +74,8 @@ function StarRating({ rating }: { rating: number }) {
 export default function TestimonialsSection() {
   const [isPaused, setIsPaused] = useState(false);
   const containerRef = useRef<HTMLDivElement>(null);
+  const positionRef = useRef(0);
+  const animationRef = useRef<number | null>(null);
 
   // Continuous auto-scroll animation
   useEffect(() => {
@@ -75,28 +84,86 @@ export default function TestimonialsSection() {
     const container = containerRef.current;
     if (!container) return;
 
-    let animationId: number;
-    let position = 0;
     const speed = 0.2; // pixels per frame
 
     const animate = () => {
-      position -= speed;
+      positionRef.current -= speed;
       const cardWidth = container.firstElementChild?.getBoundingClientRect().width || 350;
       const gap = 24; // gap-6 in pixels
 
       // Reset position for seamless infinite loop
-      if (Math.abs(position) >= cardWidth + gap) {
-        position = 0;
+      if (Math.abs(positionRef.current) >= cardWidth + gap) {
+        positionRef.current = 0;
       }
 
-      container.style.transform = `translateX(${position}px)`;
-      animationId = requestAnimationFrame(animate);
+      container.style.transform = `translateX(${positionRef.current}px)`;
+      animationRef.current = requestAnimationFrame(animate);
     };
 
-    animationId = requestAnimationFrame(animate);
+    animationRef.current = requestAnimationFrame(animate);
 
-    return () => cancelAnimationFrame(animationId);
+    return () => {
+      if (animationRef.current) {
+        cancelAnimationFrame(animationRef.current);
+      }
+    };
   }, [isPaused]);
+
+  const handlePrev = () => {
+    const container = containerRef.current;
+    if (!container) return;
+    
+    // Cancel current animation frame
+    if (animationRef.current) {
+      cancelAnimationFrame(animationRef.current);
+    }
+    
+    const cardWidth = container.firstElementChild?.getBoundingClientRect().width || 350;
+    const gap = 24;
+    const singleSetWidth = (cardWidth + gap) * testimonials.length;
+    
+    let newPosition = positionRef.current + cardWidth + gap;
+    
+    // Wrap around for infinite loop - jump back one full set
+    if (newPosition > 0) {
+      newPosition = -singleSetWidth + (cardWidth + gap);
+    }
+    
+    positionRef.current = newPosition;
+    container.style.transform = `translateX(${newPosition}px)`;
+    
+    // Pause auto-scroll temporarily
+    setIsPaused(true);
+    setTimeout(() => setIsPaused(false), 3000);
+  };
+
+  const handleNext = () => {
+    const container = containerRef.current;
+    if (!container) return;
+    
+    // Cancel current animation frame
+    if (animationRef.current) {
+      cancelAnimationFrame(animationRef.current);
+    }
+    
+    const cardWidth = container.firstElementChild?.getBoundingClientRect().width || 350;
+    const gap = 24;
+    const singleSetWidth = (cardWidth + gap) * testimonials.length;
+    
+    let newPosition = positionRef.current - cardWidth - gap;
+    
+    // Wrap around for infinite loop - jump forward one full set
+    if (Math.abs(newPosition) >= singleSetWidth) {
+      newPosition = 0;
+    }
+    
+    positionRef.current = newPosition;
+    container.style.transform = `translateX(${newPosition}px)`;
+    
+    // Pause auto-scroll temporarily
+    setIsPaused(true);
+    setTimeout(() => setIsPaused(false), 3000);
+  };
 
   return (
     <section
@@ -113,14 +180,13 @@ export default function TestimonialsSection() {
           className="mb-12 text-center sm:mb-16"
         >
           <p className="text-[11px] font-semibold uppercase tracking-[0.3em] text-primary mb-4">
-            Patient Testimonials
+            Patient Reviews
           </p>
           <h2 className="font-display text-h2 text-secondary">
             What Our Patients Say
           </h2>
           <p className="mt-4 mx-auto max-w-2xl text-base sm:text-lg text-foreground-muted">
-            Real experiences and feedback from patients who trust us with their
-            skin and hair care.
+            Read patient experiences and feedback about skin, hair and dermatology care at The Skin Hair Clinic, Pune.
           </p>
         </motion.div>
 
@@ -180,6 +246,26 @@ export default function TestimonialsSection() {
                 </div>
               );
             })}
+          </div>
+
+          {/* Navigation Buttons */}
+          <div className="flex items-center justify-center gap-4 mt-8">
+            <button
+              type="button"
+              onClick={handlePrev}
+              className="flex h-12 w-12 items-center justify-center rounded-full border border-primary bg-surface text-primary transition-all duration-200 hover:bg-primary hover:text-white"
+              aria-label="Previous testimonial"
+            >
+              <ChevronLeft className="h-5 w-5" aria-hidden="true" />
+            </button>
+            <button
+              type="button"
+              onClick={handleNext}
+              className="flex h-12 w-12 items-center justify-center rounded-full border border-primary bg-surface text-primary transition-all duration-200 hover:bg-primary hover:text-white"
+              aria-label="Next testimonial"
+            >
+              <ChevronRight className="h-5 w-5" aria-hidden="true" />
+            </button>
           </div>
         </motion.div>
       </div>

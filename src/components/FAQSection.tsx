@@ -103,7 +103,7 @@ export default function FAQSection() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, amount: 0.15 }}
               transition={{ duration: 0.6, ease: [0.25, 0.1, 0.25, 1], delay: 0.3 }}
-              className="mt-10 flex flex-col gap-5 border-t border-[#D8D0C0]/70 pt-8 sm:flex-row sm:items-center sm:justify-between"
+              className="mt-10 flex flex-col gap-5  pt-8 sm:flex-row sm:items-center sm:justify-between"
             >
               <p className="font-display text-2xl text-[#252F1D]">
                 Still have questions?

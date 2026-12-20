@@ -46,7 +46,7 @@ export default function StatisticsSection() {
   return (
     <section
       ref={sectionRef}
-      className="bg-[#29221F] py-12 sm:py-16 lg:py-20"
+      className="bg-primary py-12 sm:py-16 lg:py-20"
     >
       <div className="mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-12">
         <motion.div
@@ -72,7 +72,7 @@ export default function StatisticsSection() {
                   whileInView={{ opacity: 1, scaleY: 1 }}
                   viewport={{ once: true, amount: 0.15 }}
                   transition={{ duration: 0.6, ease: [0.25, 0.1, 0.25, 1], delay: 0.35 + index * 0.12 }}
-                  className="absolute right-0 top-1/2 h-16 w-px -translate-y-1/2 bg-[#B69B68]/20 hidden lg:block origin-top"
+                  className="absolute right-0 top-1/2 h-16 w-px -translate-y-1/2 bg-accent/20 hidden lg:block origin-top"
                 />
               )}
 
@@ -93,7 +93,7 @@ export default function StatisticsSection() {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, amount: 0.15 }}
                 transition={{ duration: 0.6, ease: [0.25, 0.1, 0.25, 1], delay: 0.45 + index * 0.12 }}
-                className="mt-2 text-sm sm:text-base text-white"
+                className="mt-2 text-sm sm:text-base text-white/90"
               >
                 {stat.label}
               </motion.p>
