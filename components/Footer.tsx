@@ -1,10 +1,12 @@
-import { MapPin, Phone, Mail, Clock } from "lucide-react";
+import { MapPin, Phone, Clock } from "lucide-react";
+import Link from "next/link";
+import Image from "next/image";
 
 const contactItems = [
   {
     icon: MapPin,
     label: "Address",
-    value: "Office No. 203, 3rd Floor, Swojas Capital, Law College Road, above Hotel Atithi, Erandwane, Pune, Maharashtra 411038",
+    value: "Office No. 203, 3rd Floor, Swojas Capital, Above Tata Motors Showroom, Law College Road, Pune – 411038",
   },
   {
     icon: Phone,
@@ -31,14 +33,29 @@ async function CopyrightYear() {
 export default async function Footer() {
   return (
     <footer className="border-t border-border bg-secondary text-secondary-foreground">
-      <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
-        <div className="grid gap-10 md:grid-cols-2 lg:grid-cols-4">
+      <div className="mx-auto max-w-[1440px] px-4 py-12 sm:px-6 lg:px-8">
+        <div className="grid gap-10 md:grid-cols-2 lg:grid-cols-5 lg:justify-between">
+          <div               className="flex items-center"
+>
           {/* Brand */}
+           <Link
+              href="#home"
+              className="flex items-center"
+              aria-label="The Skin Hair Clinic — back to top"
+            >
+              <Image
+                src="/logo.webp"
+                alt="The Skin Hair Clinic logo"
+                width={180}
+                height={50}
+                className="mt-4"
+              />
+            </Link>
+            </div>
           <div>
-            <p className="font-display text-2xl font-bold">The Skin Hair Clinic</p>
+            {/* <p className="font-display text-2xl font-bold">The Skin Hair Clinic</p> */}
             <p className="mt-4 text-sm leading-relaxed text-secondary-foreground/70">
-              Expert dermatology care by Dr. Anuja Vaidya-Lathi — personalized
-              treatments for your unique skin and hair concerns.
+              Discover trusted skin, hair and cosmetic care at The Skin Hair Clinic, located on Law College Road, Pune, led by Dr. Anuja Vaidya-Lathi.
             </p>
           </div>
 
@@ -47,7 +64,7 @@ export default async function Footer() {
             <h2 className="text-sm font-semibold uppercase tracking-wider">
               Quick Links
             </h2>
-            <ul className="mt-4 space-y-2 text-sm">
+            <ul className="mt-4 grid grid-cols-2 gap-x-4 gap-y-2 text-sm">
               {["Home", "About", "Services", "Contact"].map((item) => (
                 <li key={item}>
                   <a
