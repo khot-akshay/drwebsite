@@ -1,5 +1,4 @@
 import Hero from "@/components/Hero";
-import SkinConcerns from "@/components/SkinConcerns";
 import SkinHairConcerns from "@/components/SkinHairConcerns";
 import TreatmentsSection from "@/components/TreatmentsSection";
 import StatisticsSection from "@/components/StatisticsSection";
@@ -8,6 +7,7 @@ import AboutSection from "@/components/AboutSection";
 import FAQSection from "@/src/components/FAQSection";
 import ContactSection from "@/src/components/ContactSection";
 import TestimonialsSection from "@/src/components/TestimonialsSection";
+import SmoothScroll from "@/components/smootScroll";
 import { Stethoscope, ShieldCheck, Sparkles } from "lucide-react";
 
 const highlights = [
@@ -30,6 +30,8 @@ const highlights = [
 
 export default function Home() {
   return (
+          <SmoothScroll>
+
     <div className="bg-background">
       <Hero />
 
@@ -60,5 +62,7 @@ export default function Home() {
 
       <ContactSection />
     </div>
+          </SmoothScroll>
+
   );
 }
